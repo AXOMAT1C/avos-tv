@@ -1,6 +1,6 @@
 {
   "name": "avos-tv",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "AVOS V3.2 Minimal Dark TV Web-Oberflaeche fuer Samsung Tizen / TizenBrew",
   "packageType": "app",
   "appName": "AVOS TV",

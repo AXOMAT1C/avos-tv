@@ -113,6 +113,15 @@ html, body {
   background: #1B2430;
 }
 
+.lang-btn {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--avos-cyan);
+  border-color: var(--avos-border-soft);
+  padding: 12px 18px;
+}
+
 /* Clock */
 .clock-block {
   text-align: right;
