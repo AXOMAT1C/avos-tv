@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
-  <title>AVOS TV — 4K UHD Schaltzentrale v1.4.1</title>
+  <title>AVOS TV — 4K UHD Schaltzentrale v1.4.2</title>
   <style>
 @font-face {
   font-family: "AVOS Sans";
@@ -663,7 +663,7 @@ html, body {
             </g>
           </g>
         </svg>
-        <span class="badge-pill">TV v1.4</span>
+        <span class="badge-pill">TV v1.4.2</span>
       </div>
 
       <nav class="avos-nav" role="tablist" aria-label="Navigation">
@@ -912,7 +912,7 @@ html, body {
           <div class="detail-card">
             <h3 data-i18n="sys_info">Gerät, Update &amp; Steuerung</h3>
             <dl class="kv-list">
-              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.4.1</dd></div>
+              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.4.2</dd></div>
               <div><dt data-i18n="sys_model">TV-Modell</dt><dd class="mono" id="sys-model">GU50TU6979UXZG (Tizen 5.5)</dd></div>
               <div><dt data-i18n="sys_res">Auflösung</dt><dd class="mono" id="sys-res">--</dd></div>
               <div><dt>TV / Host IP</dt><dd class="mono">192.168.178.26 / .20</dd></div>
@@ -1408,22 +1408,31 @@ html, body {
   function runAppUpdate() {
     openModal(t("upd_title"), t("upd_checking"), false);
     const ts = Date.now();
-    ["package.json", "index.html", "style.css", "app.js"].forEach(function (f) {
+    ["package.json", "index.html"].forEach(function (f) {
       fetch("https://purge.jsdelivr.net/gh/AXOMAT1C/avos-tv/" + f, { cache: "no-store" }).catch(function () {});
       fetch("https://purge.jsdelivr.net/gh/AXOMAT1C/avos-tv@main/" + f, { cache: "no-store" }).catch(function () {});
     });
-    fetch("https://raw.githubusercontent.com/AXOMAT1C/avos-tv/main/package.json?t=" + ts, { cache: "no-store" })
-      .then(function (r) { return r.json(); })
-      .then(function (pkg) {
-        const ver = pkg && pkg.version ? "v" + pkg.version : "latest";
+    Promise.all([
+      fetch("https://api.github.com/repos/AXOMAT1C/avos-tv/commits/main?t=" + ts, { cache: "no-store" }).then(function (r) { return r.json(); }),
+      fetch("https://raw.githubusercontent.com/AXOMAT1C/avos-tv/main/package.json?t=" + ts, { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+    ])
+      .then(function (res) {
+        const commit = res[0];
+        const pkg = res[1] || {};
+        const sha = commit && commit.sha ? commit.sha.slice(0, 7) : "";
+        const ver = (pkg.version ? "v" + pkg.version : "latest") + (sha ? " (" + sha + ")" : "");
         document.getElementById("modal-body").textContent = t("upd_reloading").replace("{ver}", ver);
         setTimeout(function () {
-          window.location.replace(window.location.href.split("?")[0] + "?v=" + ts);
-        }, 1200);
+          if (sha && window.location.href.indexOf("127.0.0.1:8081/module/") !== -1) {
+            window.location.replace("http://127.0.0.1:8081/module/" + encodeURIComponent("gh/AXOMAT1C/avos-tv@" + sha) + "/index.html");
+          } else {
+            window.location.replace(window.location.href.split("?")[0] + "?v=" + (sha || ts));
+          }
+        }, 700);
       })
       .catch(function () {
         document.getElementById("modal-body").textContent = t("upd_failed");
-        setTimeout(function () { window.location.reload(true); }, 1000);
+        setTimeout(function () { window.location.reload(true); }, 900);
       });
   }
 
