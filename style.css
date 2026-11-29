@@ -1,14 +1,7 @@
 @font-face {
   font-family: "AVOS Sans";
   src: url("avos-sans-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "AVOS Sans";
-  src: url("avos-sans-medium.woff2") format("woff2");
-  font-weight: 500;
+  font-weight: 400 500;
   font-style: normal;
   font-display: swap;
 }

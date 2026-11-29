@@ -46,7 +46,7 @@
       btn_night: "☾ Nachtmodus", sys_info: "Gerät, Update & Steuerung", sys_ui: "Oberfläche", sys_model: "TV-Modell", sys_res: "Auflösung", sys_env: "Laufzeit",
       btn_update: "↻ AVOS TV Update laden", btn_ambient: "Ambient-Modus", btn_search_go: "Auf YouTube suchen",
       footer_brand: "AVOS V3.2 Minimal Dark · Verbunden denken. Kontrolliert handeln.",
-      footer_hint: "Pfeiltasten: Navigieren · OK: Auswählen · Zurück: Übersicht",
+      footer_hint: "Pfeiltasten: Navigieren · OK: Auswählen · Rot: TV Republika · Grün: Polskie Kino · Gelb: News · Blau: Nachtmodus",
       modal_close: "Schließen (Zurück)", player_exit_hint: "Zurück = Beenden", ambient_hint: "Beliebige Taste zum Beenden",
       search_title: "Schnellsuche (YouTube)", search_body: "Suchbegriff eingeben und bestätigen:",
       upd_title: "AVOS TV Update", upd_checking: "Prüfe GitHub (AXOMAT1C/avos-tv) & leere Cache…",
@@ -88,7 +88,7 @@
       btn_night: "☾ Tryb nocny", sys_info: "Urządzenie, Aktualizacja i Pilot", sys_ui: "Interfejs", sys_model: "Model TV", sys_res: "Rozdzielczość", sys_env: "Środowisko",
       btn_update: "↻ Pobierz aktualizację AVOS TV", btn_ambient: "Tryb Ambient", btn_search_go: "Szukaj w YouTube",
       footer_brand: "AVOS V3.2 Minimal Dark · Połączone myślenie. Kontrolowane działanie.",
-      footer_hint: "Strzałki: Nawigacja · OK: Wybierz · Powrót: Przegląd",
+      footer_hint: "Strzałki: Nawigacja · OK: Wybierz · Czerw.: TV Republika · Ziel.: Kino · Żółty: News · Nieb.: Noc",
       modal_close: "Zamknij (Powrót)", player_exit_hint: "Powrót = Zamknij", ambient_hint: "Naciśnij dowolny przycisk aby wyjść",
       search_title: "Szybkie wyszukiwanie (YouTube)", search_body: "Wpisz hasło i zatwierdź:",
       upd_title: "Aktualizacja AVOS TV", upd_checking: "Sprawdzam GitHub (AXOMAT1C/avos-tv) i czyszczę pamięć…",
@@ -130,7 +130,7 @@
       btn_night: "☾ Night Mode", sys_info: "Device, Update & Controls", sys_ui: "Interface", sys_model: "TV Model", sys_res: "Resolution", sys_env: "Runtime",
       btn_update: "↻ Check & Load AVOS TV Update", btn_ambient: "Ambient Mode", btn_search_go: "Search YouTube",
       footer_brand: "AVOS V3.2 Minimal Dark · Connected thinking. Controlled action.",
-      footer_hint: "Arrows: Navigate · OK: Select · Back: Overview",
+      footer_hint: "Arrows: Navigate · OK: Select · Red: TV Republika · Green: PL Cinema · Yellow: News · Blue: Night",
       modal_close: "Close (Back)", player_exit_hint: "Back = Exit", ambient_hint: "Press any key to exit",
       search_title: "Quick Search (YouTube)", search_body: "Enter search query and confirm:",
       upd_title: "AVOS TV Update", upd_checking: "Checking GitHub (AXOMAT1C/avos-tv) & refreshing cache…",
@@ -224,6 +224,16 @@
   }
 
   function loadWeather() {
+    try {
+      const cached = JSON.parse(localStorage.getItem("avos_cache_weather") || "null");
+      if (cached && cached.city === currentCity && cached.now) {
+        latestWeatherText = cached.amb;
+        document.getElementById("weather-now").textContent = cached.now;
+        document.getElementById("weather-sub").innerHTML = cached.sub;
+        document.getElementById("ambient-weather").textContent = cached.amb;
+      }
+    } catch (_) {}
+
     const c = CITIES[currentCity] || CITIES.Berlin;
     const url = "https://api.open-meteo.com/v1/forecast?latitude=" + c.lat + "&longitude=" + c.lon +
       "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FBerlin&forecast_days=3";
@@ -235,10 +245,12 @@
         const min0 = Math.round(d.daily.temperature_2m_min[0]);
         const max0 = Math.round(d.daily.temperature_2m_max[0]);
         latestWeatherText = currentCity + " · " + temp + " °C · " + cond;
-        document.getElementById("weather-now").textContent = temp + " °C · " + currentCity;
-        document.getElementById("weather-sub").innerHTML =
-          '<span class="dot ok"></span>' + cond + " · " + min0 + "° / " + max0 + "°";
+        const nowTxt = temp + " °C · " + currentCity;
+        const subHtml = '<span class="dot ok"></span>' + cond + " · " + min0 + "° / " + max0 + "°";
+        document.getElementById("weather-now").textContent = nowTxt;
+        document.getElementById("weather-sub").innerHTML = subHtml;
         document.getElementById("ambient-weather").textContent = latestWeatherText;
+        try { localStorage.setItem("avos_cache_weather", JSON.stringify({ city: currentCity, now: nowTxt, sub: subHtml, amb: latestWeatherText })); } catch (_) {}
       })
       .catch(function () {
         document.getElementById("weather-sub").innerHTML = '<span class="dot warn"></span>' + currentCity;
@@ -315,6 +327,7 @@
   function renderNews(items) {
     const el = document.getElementById("news-list");
     if (!el || !items.length) return;
+    try { localStorage.setItem("avos_cache_news", JSON.stringify(items)); } catch (_) {}
     el.innerHTML = "";
     items.forEach(function (it) {
       const div = document.createElement("div");
@@ -427,6 +440,7 @@
     const ts = Date.now();
     ["package.json", "index.html", "style.css", "app.js"].forEach(function (f) {
       fetch("https://purge.jsdelivr.net/gh/AXOMAT1C/avos-tv/" + f, { cache: "no-store" }).catch(function () {});
+      fetch("https://purge.jsdelivr.net/gh/AXOMAT1C/avos-tv@main/" + f, { cache: "no-store" }).catch(function () {});
     });
     fetch("https://raw.githubusercontent.com/AXOMAT1C/avos-tv/main/package.json?t=" + ts, { cache: "no-store" })
       .then(function (r) { return r.json(); })
@@ -435,7 +449,7 @@
         document.getElementById("modal-body").textContent = t("upd_reloading").replace("{ver}", ver);
         setTimeout(function () {
           window.location.replace(window.location.href.split("?")[0] + "?v=" + ts);
-        }, 1000);
+        }, 1200);
       })
       .catch(function () {
         document.getElementById("modal-body").textContent = t("upd_failed");
@@ -569,11 +583,15 @@
         try { tizen.application.getCurrentApplication().exit(); } catch (_) {}
       }
     }
-    else if (code === 49 || code === 403) switchTab("overview", false);
-    else if (code === 50 || code === 404) switchTab("media", false);
-    else if (code === 51 || code === 405) switchTab("plkino", false);
-    else if (code === 52 || code === 406) switchTab("pcnews", false);
+    else if (code === 49) switchTab("overview", false);
+    else if (code === 50) switchTab("media", false);
+    else if (code === 51) switchTab("plkino", false);
+    else if (code === 52) switchTab("pcnews", false);
     else if (code === 53) switchTab("system", false);
+    else if (code === 403) openFullscreenEmbed("https://www.youtube.com/embed/live_stream?channel=UCc282c_TN8xIba_Z6GaDnQw&autoplay=1&rel=0", "TV Republika — LIVE");
+    else if (code === 404) switchTab("plkino", true);
+    else if (code === 405) switchTab("pcnews", true);
+    else if (code === 406) applyNight(!nightMode);
   });
 
   document.addEventListener("click", function (e) {
@@ -588,6 +606,12 @@
   setInterval(updateClock, 15000);
   populateSystemInfo();
   switchTab("overview", true);
+  try {
+    const cachedNews = JSON.parse(localStorage.getItem("avos_cache_news") || "null");
+    if (Array.isArray(cachedNews) && cachedNews.length) renderNews(cachedNews);
+  } catch (_) {}
   loadWeather();
   loadHostAndMedia();
+  setInterval(loadWeather, 15 * 60 * 1000);
+  setInterval(loadHostAndMedia, 30 * 1000);
 })();
