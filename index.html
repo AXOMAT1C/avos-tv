@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
-  <title>AVOS TV — 4K UHD Schaltzentrale v1.4.2</title>
+  <title>AVOS TV — 4K UHD Schaltzentrale v1.5.0</title>
   <style>
 @font-face {
   font-family: "AVOS Sans";
@@ -101,20 +101,20 @@ html, body {
 }
 
 .avos-logo {
-  height: 38px;
+  height: 34px;
   width: auto;
   display: block;
 }
 
 .badge-pill {
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.06em;
+  font-size: 12px;
+  letter-spacing: 0.05em;
   color: var(--avos-muted);
   border: 1px solid var(--avos-border);
   border-radius: 999px;
-  padding: 4px 12px;
-  margin-left: 14px;
+  padding: 4px 10px;
+  margin-left: 10px;
   background: var(--avos-panel);
   white-space: nowrap;
 }
@@ -126,8 +126,8 @@ html, body {
   background: var(--avos-panel);
   border: 1px solid var(--avos-border-soft);
   border-radius: 999px;
-  padding: 5px 6px;
-  margin: 0 18px;
+  padding: 4px 5px;
+  margin: 0 12px;
 }
 
 .nav-tab {
@@ -137,10 +137,10 @@ html, body {
   border: 2px solid transparent;
   color: var(--avos-muted);
   font-family: var(--font-ui);
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 600;
-  padding: 9px 18px;
-  margin-left: 6px;
+  padding: 8px 14px;
+  margin-left: 4px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -622,6 +622,141 @@ html, body {
 .ambient-rule { width: 320px; height: 3px; background: var(--avos-grad); border-radius: 999px; margin-top: 22px; }
 .ambient-hint { position: absolute; bottom: 34px; font-family: var(--font-mono); font-size: 15px; color: var(--avos-muted); }
 
+/* Native YouTube Grid */
+.yt-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.yt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 16px;
+  gap: 16px;
+}
+
+.yt-card {
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+  background: var(--avos-panel);
+  border: 2px solid var(--avos-border-soft);
+  border-radius: 14px;
+  padding: 12px;
+  color: var(--avos-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 215px;
+  overflow: hidden;
+}
+
+.yt-card.focused,
+.yt-card:focus,
+.yt-card:hover {
+  outline: none;
+  border-color: var(--avos-accent);
+  background: var(--avos-panel-hover);
+}
+
+.yt-thumb-wrap {
+  position: relative;
+  width: 100%;
+  height: 118px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0A0B0E;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.yt-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.yt-dur {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  background: rgba(5, 5, 6, 0.86);
+  color: #F5F7FA;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.yt-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.28;
+  color: var(--avos-text);
+  overflow: hidden;
+  max-height: 40px;
+  margin-bottom: 4px;
+}
+
+.yt-chan {
+  font-size: 13px;
+  color: var(--avos-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* APIs & WebSockets Console */
+.api-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+}
+
+.api-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0A0B0D;
+  border: 1px solid #1E2026;
+  border-radius: 9px;
+  padding: 7px 12px;
+  margin-bottom: 7px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.api-badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.api-badge.ok { background: #102618; color: #4ADE80; border: 1px solid #225435; }
+.api-badge.lock { background: #261F10; color: #FACC15; border: 1px solid #57451A; }
+.api-badge.err { background: #2B1218; color: #FB7185; border: 1px solid #632230; }
+
+.ws-console {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  background: #070709;
+  border: 1px solid var(--avos-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #D9E2EC;
+  white-space: pre-wrap;
+  overflow: hidden;
+  height: 175px;
+  margin-top: 8px;
+}
+
 </style>
 </head>
 <body>
@@ -663,17 +798,19 @@ html, body {
             </g>
           </g>
         </svg>
-        <span class="badge-pill">TV v1.4.2</span>
+        <span class="badge-pill">TV v1.5.0</span>
       </div>
 
       <nav class="avos-nav" role="tablist" aria-label="Navigation">
         <button class="nav-tab focusable active" data-row="0" data-col="0" data-tab="overview" data-i18n="nav_overview" role="tab">Überblick</button>
-        <button class="nav-tab focusable" data-row="0" data-col="1" data-tab="media" data-i18n="nav_media" role="tab">TV &amp; Radio</button>
-        <button class="nav-tab focusable" data-row="0" data-col="2" data-tab="plkino" data-i18n="nav_plkino" role="tab">Polskie Kino</button>
-        <button class="nav-tab focusable" data-row="0" data-col="3" data-tab="pcnews" data-i18n="nav_pcnews" role="tab">PC &amp; News</button>
-        <button class="nav-tab focusable" data-row="0" data-col="4" data-tab="system" data-i18n="nav_system" role="tab">System</button>
-        <button id="lang-toggle" class="nav-tab lang-btn focusable" data-row="0" data-col="5" data-action="cycle-lang">DE</button>
-        <button id="night-toggle" class="nav-tab lang-btn focusable" data-row="0" data-col="6" data-action="toggle-night">☾</button>
+        <button class="nav-tab focusable" data-row="0" data-col="1" data-tab="youtube" data-i18n="nav_youtube" role="tab">YouTube</button>
+        <button class="nav-tab focusable" data-row="0" data-col="2" data-tab="media" data-i18n="nav_media" role="tab">TV &amp; Radio</button>
+        <button class="nav-tab focusable" data-row="0" data-col="3" data-tab="plkino" data-i18n="nav_plkino" role="tab">Polskie Kino</button>
+        <button class="nav-tab focusable" data-row="0" data-col="4" data-tab="pcnews" data-i18n="nav_pcnews" role="tab">PC &amp; News</button>
+        <button class="nav-tab focusable" data-row="0" data-col="5" data-tab="apis" data-i18n="nav_apis" role="tab">APIs &amp; WS</button>
+        <button class="nav-tab focusable" data-row="0" data-col="6" data-tab="system" data-i18n="nav_system" role="tab">System</button>
+        <button id="lang-toggle" class="nav-tab lang-btn focusable" data-row="0" data-col="7" data-action="cycle-lang">DE</button>
+        <button id="night-toggle" class="nav-tab lang-btn focusable" data-row="0" data-col="8" data-action="toggle-night">☾</button>
       </nav>
 
       <div class="clock-block">
@@ -712,7 +849,16 @@ html, body {
 
         <h2 class="section-title" data-i18n="sec_quick">Schnellzugriff</h2>
         <div class="tile-grid">
-          <button class="tile focusable" data-row="1" data-col="0" data-action="play-embed" data-embed="https://www.youtube.com/embed/live_stream?channel=UCc282c_TN8xIba_Z6GaDnQw&autoplay=1&rel=0" data-title="TV Republika — LIVE">
+          <button class="tile focusable" data-row="1" data-col="0" data-action="switch-tab" data-target="youtube">
+            <div class="tile-head">
+              <span class="tile-tag">YOUTUBE · TIZENTUBE</span>
+              <span class="status-chip ok"><span class="dot ok"></span>Nativ</span>
+            </div>
+            <div class="tile-title" data-i18n="tile_yt_native_t">YouTube direkt in AVOS</div>
+            <div class="tile-desc" data-i18n="tile_yt_native_d">Videos direkt in AVOS suchen &amp; im Vollbild abspielen oder TizenTube werbefrei starten.</div>
+          </button>
+
+          <button class="tile focusable" data-row="1" data-col="1" data-action="play-embed" data-embed="https://www.youtube.com/embed/live_stream?channel=UCc282c_TN8xIba_Z6GaDnQw&autoplay=1&rel=0" data-title="TV Republika — LIVE">
             <div class="tile-head">
               <span class="tile-tag">PL · LIVE STREAM</span>
               <span class="status-chip ok"><span class="dot ok"></span><span data-i18n="chip_full">Vollbild</span></span>
@@ -721,22 +867,13 @@ html, body {
             <div class="tile-desc" data-i18n="tile_rep_desc">Startet den offiziellen TV Republika Livestream direkt im Vollbild-Player (Zurück = Beenden).</div>
           </button>
 
-          <button class="tile focusable" data-row="1" data-col="1" data-action="switch-tab" data-target="plkino">
+          <button class="tile focusable" data-row="1" data-col="2" data-action="switch-tab" data-target="plkino">
             <div class="tile-head">
               <span class="tile-tag" data-i18n="tag_plkino">FILME · PL</span>
               <span class="status-chip info"><span class="dot info"></span>Legal · VOD</span>
             </div>
             <div class="tile-title" data-i18n="tile_plkino_title">Polskie Kino &amp; Mediatheken</div>
             <div class="tile-desc" data-i18n="tile_plkino_desc">35mm.online, Ninateka, TVP VOD, Player.pl, Polsat Box Go und Megogo PL.</div>
-          </button>
-
-          <button class="tile focusable" data-row="1" data-col="2" data-action="switch-tab" data-target="pcnews">
-            <div class="tile-head">
-              <span class="tile-tag">PC · NEWS · LAN</span>
-              <span class="status-chip ok"><span class="dot ok"></span>Live</span>
-            </div>
-            <div class="tile-title" data-i18n="tile_pcnews_title">PC-Videos, Monitor &amp; News</div>
-            <div class="tile-desc" data-i18n="tile_pcnews_desc">Tagesschau &amp; RMF24 Schlagzeilen, lokale PC-Videos direkt abspielen und PC-Auslastung.</div>
           </button>
 
           <button class="tile focusable" data-row="2" data-col="0" data-action="switch-tab" data-target="media">
@@ -748,27 +885,41 @@ html, body {
             <div class="tile-desc" data-i18n="tile_media_desc">TV Republika, ARD, ZDF, RMF FM, Deutschlandfunk &amp; Lofi Webradio.</div>
           </button>
 
-          <button class="tile focusable" data-row="2" data-col="1" data-action="open-ambient">
+          <button class="tile focusable" data-row="2" data-col="1" data-action="switch-tab" data-target="pcnews">
             <div class="tile-head">
-              <span class="tile-tag">AMBIENT</span>
-              <span class="status-chip ok"><span class="dot ok"></span>OLED Dark</span>
+              <span class="tile-tag">PC · NEWS · LAN</span>
+              <span class="status-chip ok"><span class="dot ok"></span>Live</span>
             </div>
-            <div class="tile-title" data-i18n="tile_amb_title">AVOS Ambient-Modus</div>
-            <div class="tile-desc" data-i18n="tile_amb_desc">Minimalistische Vollbild-Uhr mit Datum und Live-Wetter im AVOS-Design.</div>
+            <div class="tile-title" data-i18n="tile_pcnews_title">PC-Videos, Monitor &amp; News</div>
+            <div class="tile-desc" data-i18n="tile_pcnews_desc">Tagesschau &amp; RMF24 Schlagzeilen, lokale PC-Videos und PC-Auslastung.</div>
           </button>
 
-          <button class="tile focusable" data-row="2" data-col="2" data-action="open-search">
+          <button class="tile focusable" data-row="2" data-col="2" data-action="switch-tab" data-target="apis">
             <div class="tile-head">
-              <span class="tile-tag" data-i18n="tag_search">SUCHE</span>
-              <span class="status-chip info"><span class="dot info"></span>YouTube</span>
+              <span class="tile-tag">REST · WS · SSE</span>
+              <span class="status-chip ok"><span class="dot ok"></span>AVOS Core</span>
             </div>
-            <div class="tile-title" data-i18n="tile_search_title">Schnellsuche</div>
-            <div class="tile-desc" data-i18n="tile_search_desc">Direkt nach Videos, Sendern oder Themen suchen und auf dem TV öffnen.</div>
+            <div class="tile-title" data-i18n="tile_apis_title">AVOS REST-APIs &amp; WebSockets</div>
+            <div class="tile-desc" data-i18n="tile_apis_desc">Eigener Live-Reiter für alle AVOS Panel REST-APIs, OSINT-Endpunkte, SSE &amp; WebSockets.</div>
           </button>
         </div>
       </section>
 
-      <!-- TAB 2: TV & RADIO -->
+      <!-- TAB 2: NATIVE YOUTUBE & TIZENTUBE -->
+      <section id="tab-youtube" class="tab-panel" aria-label="YouTube">
+        <div class="yt-bar">
+          <button class="btn-primary focusable" data-row="1" data-col="0" data-action="open-yt-search" data-i18n="yt_btn_search">🔍 YouTube suchen</button>
+          <button class="btn-primary focusable" data-row="1" data-col="1" data-action="launch-tizentube" data-i18n="yt_btn_tt">▶ TizenTube (werbefrei)</button>
+          <button class="btn-secondary focusable" data-row="1" data-col="2" data-action="yt-preset" data-query="4k hdr nature documentary">4K Natur</button>
+          <button class="btn-secondary focusable" data-row="1" data-col="3" data-action="yt-preset" data-query="lofi hip hop live">Lofi</button>
+          <button class="btn-secondary focusable" data-row="1" data-col="4" data-action="yt-preset" data-query="tagesschau aktuell">News DE</button>
+          <button class="btn-secondary focusable" data-row="1" data-col="5" data-action="yt-preset" data-query="telewizja republika na zywo">Republika / PL</button>
+        </div>
+        <div id="yt-status" class="detail-text mono" style="margin-bottom:10px;font-size:14px;">Lade YouTube-Videos direkt in AVOS…</div>
+        <div id="yt-grid" class="yt-grid"></div>
+      </section>
+
+      <!-- TAB 3: TV & RADIO -->
       <section id="tab-media" class="tab-panel" aria-label="TV and Radio">
         <h2 class="section-title" data-i18n="sec_media">Live-TV (Vollbild), Mediatheken &amp; Webradio</h2>
         <div class="tile-grid">
@@ -810,7 +961,7 @@ html, body {
         </div>
       </section>
 
-      <!-- TAB 3: POLSKIE KINO -->
+      <!-- TAB 4: POLSKIE KINO -->
       <section id="tab-plkino" class="tab-panel" aria-label="Polskie Kino">
         <h2 class="section-title" data-i18n="sec_plkino">Polskie Kino &amp; Polnische Film-Mediatheken (Offiziell &amp; Legal)</h2>
         <div class="tile-grid">
@@ -852,7 +1003,7 @@ html, body {
         </div>
       </section>
 
-      <!-- TAB 4: PC & NEWS -->
+      <!-- TAB 5: PC & NEWS -->
       <section id="tab-pcnews" class="tab-panel" aria-label="PC and News">
         <h2 class="section-title" data-i18n="sec_pcnews">Live-Nachrichten (DE &amp; PL), PC-Monitor &amp; Lokale Videos</h2>
         <div class="detail-grid">
@@ -869,7 +1020,7 @@ html, body {
 
           <div class="detail-card">
             <h3 data-i18n="pc_title">AVOS Host PC &amp; Lokale Videos</h3>
-            <dl class="kv-list" style="margin-bottom:14px;">
+            <dl class="kv-list" style="margin-bottom:12px;">
               <div><dt>Host / IP</dt><dd class="mono" id="pc-host">192.168.178.20</dd></div>
               <div><dt>RAM / Uptime</dt><dd class="mono" id="pc-stats">--</dd></div>
             </dl>
@@ -880,7 +1031,35 @@ html, body {
         </div>
       </section>
 
-      <!-- TAB 5: SYSTEM -->
+      <!-- TAB 6: DEDICATED AVOS REST-APIs & WEBSOCKETS -->
+      <section id="tab-apis" class="tab-panel" aria-label="AVOS REST APIs and WebSockets">
+        <h2 class="section-title" data-i18n="sec_apis">AVOS REST-APIs (Port 8333 / 8095) &amp; Live WebSockets / SSE</h2>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <h3 id="api-panel-head">AVOS REST-APIs (127.0.0.1:8333)</h3>
+            <div id="api-rest-list" class="api-list">
+              <div class="api-row"><span>Lade AVOS REST-APIs…</span><span class="api-badge lock">WAIT</span></div>
+            </div>
+            <div class="action-row">
+              <button class="btn-primary focusable" data-row="1" data-col="0" data-action="refresh-apis" data-i18n="btn_api_refresh">↻ APIs prüfen</button>
+              <button class="btn-secondary focusable" data-row="1" data-col="1" data-action="inspect-api" data-path="/api/site/status">/site/status</button>
+              <button class="btn-secondary focusable" data-row="1" data-col="2" data-action="inspect-api" data-path="/api/osint/satellites/total">/osint/satellites</button>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h3 data-i18n="ws_head">Live WebSockets &amp; Echtzeit-Streams (SSE)</h3>
+            <div id="ws-list" class="api-list" style="flex:0 0 auto;">
+              <div class="api-row"><span>TizenBrew WS (127.0.0.1:8081)</span><span id="ws-tb-badge" class="api-badge lock">CHECK</span></div>
+              <div class="api-row"><span>AVOS Hub SSE (192.168.178.20:8095/api/events)</span><span id="ws-sse-badge" class="api-badge lock">WAIT</span></div>
+              <div class="api-row"><span>AVOS Orchestrator / Voice / Costs SSE</span><span class="api-badge lock">2FA</span></div>
+            </div>
+            <pre id="api-console" class="ws-console">Warte auf Live-Events &amp; REST-Antworten…</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 7: SYSTEM -->
       <section id="tab-system" class="tab-panel" aria-label="System">
         <h2 class="section-title" data-i18n="sec_system">System, Sprache, Design, Wetter-Stadt &amp; Update</h2>
         <div class="detail-grid">
@@ -892,7 +1071,7 @@ html, body {
               <button class="btn-secondary focusable" data-row="1" data-col="2" data-action="set-lang" data-lang="en">English (EN)</button>
             </div>
 
-            <h3 style="margin-top:20px;" data-i18n="sys_theme_title">AVOS Design &amp; Nachtmodus</h3>
+            <h3 style="margin-top:16px;" data-i18n="sys_theme_title">AVOS Design &amp; Nachtmodus</h3>
             <div class="action-row">
               <button class="btn-secondary focusable" data-row="2" data-col="0" data-action="set-theme" data-theme="default">AVOS Cyan</button>
               <button class="btn-secondary focusable" data-row="2" data-col="1" data-action="set-theme" data-theme="ice">Ice-Blue</button>
@@ -900,7 +1079,7 @@ html, body {
               <button class="btn-secondary focusable" data-row="2" data-col="3" data-action="toggle-night" data-i18n="btn_night">☾ Nachtmodus</button>
             </div>
 
-            <h3 style="margin-top:20px;" data-i18n="sys_city_title">Wetter-Standort</h3>
+            <h3 style="margin-top:16px;" data-i18n="sys_city_title">Wetter-Standort</h3>
             <div class="action-row">
               <button class="btn-secondary focusable" data-row="3" data-col="0" data-action="set-city" data-city="Berlin">Berlin</button>
               <button class="btn-secondary focusable" data-row="3" data-col="1" data-action="set-city" data-city="München">München</button>
@@ -912,13 +1091,13 @@ html, body {
           <div class="detail-card">
             <h3 data-i18n="sys_info">Gerät, Update &amp; Steuerung</h3>
             <dl class="kv-list">
-              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.4.2</dd></div>
+              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.5.0</dd></div>
               <div><dt data-i18n="sys_model">TV-Modell</dt><dd class="mono" id="sys-model">GU50TU6979UXZG (Tizen 5.5)</dd></div>
               <div><dt data-i18n="sys_res">Auflösung</dt><dd class="mono" id="sys-res">--</dd></div>
               <div><dt>TV / Host IP</dt><dd class="mono">192.168.178.26 / .20</dd></div>
               <div><dt data-i18n="sys_env">Laufzeit</dt><dd class="mono" id="sys-env">--</dd></div>
             </dl>
-            <div class="action-row" style="margin-top:22px;">
+            <div class="action-row" style="margin-top:18px;">
               <button class="btn-primary focusable" data-row="4" data-col="0" data-action="check-update" data-i18n="btn_update">↻ AVOS TV Update laden</button>
               <button class="btn-secondary focusable" data-row="4" data-col="1" data-action="open-ambient" data-i18n="btn_ambient">Ambient-Modus</button>
             </div>
@@ -929,24 +1108,24 @@ html, body {
 
     <footer class="avos-footer">
       <span><span class="dot ok"></span><span data-i18n="footer_brand">AVOS V3.2 Minimal Dark · Verbunden denken. Kontrolliert handeln.</span></span>
-      <span class="mono" id="footer-hint" data-i18n="footer_hint">Pfeiltasten: Navigieren · OK: Auswählen · Zurück: Übersicht</span>
+      <span class="mono" id="footer-hint" data-i18n="footer_hint">Rot: TV Republika · Grün: Polskie Kino · Gelb: YouTube · Blau: Nachtmodus</span>
     </footer>
   </div>
 
-  <!-- MODAL / SEARCH -->
+  <!-- MODAL / YOUTUBE SEARCH -->
   <div id="avos-modal" class="modal-backdrop" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <h3 id="modal-title">Info</h3>
       <p id="modal-body"></p>
-      <input id="search-input" class="search-input" type="text" placeholder="Suchbegriff eingeben…" hidden>
+      <input id="search-input" class="search-input" type="text" placeholder="YouTube-Suchbegriff eingeben…" hidden>
       <div class="action-row">
-        <button id="search-go" class="btn-primary focusable" data-action="run-search" hidden data-i18n="btn_search_go">Auf YouTube suchen</button>
+        <button id="search-go" class="btn-primary focusable" data-action="run-yt-search" hidden data-i18n="btn_search_go">In AVOS suchen</button>
         <button id="modal-close" class="btn-secondary focusable" data-action="close-modal" data-i18n="modal_close">Schließen (Zurück)</button>
       </div>
     </div>
   </div>
 
-  <!-- FULLSCREEN LIVE STREAM / VIDEO PLAYER -->
+  <!-- FULLSCREEN LIVE STREAM / YOUTUBE / VIDEO PLAYER -->
   <div id="player-overlay" class="player-overlay" hidden>
     <div class="player-bar">
       <span class="dot ok"></span>
@@ -957,7 +1136,7 @@ html, body {
     <video id="player-video" class="player-video" controls autoplay hidden></video>
   </div>
 
-  <!-- AVOS AMBIENT SCREENSAVER -->
+  <!-- AVOS AMBIENT MODE (manual only) -->
   <div id="ambient-overlay" class="ambient-overlay" hidden>
     <div id="ambient-time" class="ambient-time">--:--</div>
     <div id="ambient-date" class="ambient-date">---</div>
@@ -984,16 +1163,17 @@ html, body {
     de: {
       days: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
       months: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
-      nav_overview: "Überblick", nav_media: "TV & Radio", nav_plkino: "Polskie Kino", nav_pcnews: "PC & News", nav_system: "System",
+      nav_overview: "Überblick", nav_youtube: "YouTube", nav_media: "TV & Radio", nav_plkino: "Polskie Kino", nav_pcnews: "PC & News", nav_apis: "APIs & WS", nav_system: "System",
       kpi_weather: "LIVE-WETTER", kpi_host: "AVOS HOST PC", kpi_ip: "FESTE TV-IP", kpi_ip_sub: "FRITZ!Box Priorisierung aktiv", kpi_radio: "WEBRADIO",
       radio_idle: "Bereit", checking: "Prüfe Verbindung…", sec_quick: "Schnellzugriff",
       chip_full: "Vollbild", chip_free: "Frei", chip_de_ok: "In DE aktiv",
+      tile_yt_native_t: "YouTube direkt in AVOS", tile_yt_native_d: "Videos direkt in AVOS suchen & im Vollbild abspielen oder TizenTube werbefrei starten.",
       tile_rep_desc: "Startet den offiziellen TV Republika Livestream direkt im Vollbild-Player (Zurück = Beenden).",
       tag_plkino: "FILME · PL", tile_plkino_title: "Polskie Kino & Mediatheken", tile_plkino_desc: "35mm.online, Ninateka, TVP VOD, Player.pl, Polsat Box Go und Megogo PL.",
-      tile_pcnews_title: "PC-Videos, Monitor & News", tile_pcnews_desc: "Tagesschau & RMF24 Schlagzeilen, lokale PC-Videos direkt abspielen und PC-Auslastung.",
+      tile_pcnews_title: "PC-Videos, Monitor & News", tile_pcnews_desc: "Tagesschau & RMF24 Schlagzeilen, lokale PC-Videos und PC-Auslastung.",
       tile_media_title: "Live-TV, Mediatheken & Radio", tile_media_desc: "TV Republika, ARD, ZDF, RMF FM, Deutschlandfunk & Lofi Webradio.",
-      tile_amb_title: "AVOS Ambient-Modus", tile_amb_desc: "Minimalistische Vollbild-Uhr mit Datum und Live-Wetter im AVOS-Design.",
-      tag_search: "SUCHE", tile_search_title: "Schnellsuche", tile_search_desc: "Direkt nach Videos, Sendern oder Themen suchen und auf dem TV öffnen.",
+      tile_apis_title: "AVOS REST-APIs & WebSockets", tile_apis_desc: "Eigener Live-Reiter für alle AVOS Panel REST-APIs, OSINT-Endpunkte, SSE & WebSockets.",
+      yt_btn_search: "🔍 YouTube suchen", yt_btn_tt: "▶ TizenTube (werbefrei)",
       sec_media: "Live-TV (Vollbild), Mediatheken & Webradio",
       m_ard_desc: "Live-TV, Filme und Dokumentationen der ARD.", m_zdf_desc: "ZDF Live-Streams, Nachrichten, Serien und Filme.",
       r_rmf_desc: "Polens meistgehörtes Radio – mit OK direkt starten oder pausieren.",
@@ -1011,31 +1191,34 @@ html, body {
       news_title: "Aktuelle Schlagzeilen (Tagesschau & RMF24)", pc_title: "AVOS Host PC & Lokale Videos",
       btn_refresh: "↻ Aktualisieren", btn_dlna_stop: "⏹ DLNA Stopp", vid_loading: "Suche lokale PC-Videos…",
       vid_empty: "Keine Videos im PC-Ordner Videos/Downloads gefunden (oder PC-Server aus).",
+      sec_apis: "AVOS REST-APIs (Port 8333 / 8095) & Live WebSockets / SSE",
+      btn_api_refresh: "↻ APIs prüfen", ws_head: "Live WebSockets & Echtzeit-Streams (SSE)",
       sec_system: "System, Sprache, Design, Wetter-Stadt & Update",
       sys_lang_title: "Sprache / Język / Language", sys_theme_title: "AVOS Design & Nachtmodus", sys_city_title: "Wetter-Standort",
       btn_night: "☾ Nachtmodus", sys_info: "Gerät, Update & Steuerung", sys_ui: "Oberfläche", sys_model: "TV-Modell", sys_res: "Auflösung", sys_env: "Laufzeit",
-      btn_update: "↻ AVOS TV Update laden", btn_ambient: "Ambient-Modus", btn_search_go: "Auf YouTube suchen",
+      btn_update: "↻ AVOS TV Update laden", btn_ambient: "Ambient-Modus", btn_search_go: "In AVOS suchen",
       footer_brand: "AVOS V3.2 Minimal Dark · Verbunden denken. Kontrolliert handeln.",
-      footer_hint: "Pfeiltasten: Navigieren · OK: Auswählen · Rot: TV Republika · Grün: Polskie Kino · Gelb: News · Blau: Nachtmodus",
+      footer_hint: "Rot: TV Republika · Grün: Polskie Kino · Gelb: YouTube · Blau: Nachtmodus",
       modal_close: "Schließen (Zurück)", player_exit_hint: "Zurück = Beenden", ambient_hint: "Beliebige Taste zum Beenden",
-      search_title: "Schnellsuche (YouTube)", search_body: "Suchbegriff eingeben und bestätigen:",
-      upd_title: "AVOS TV Update", upd_checking: "Prüfe GitHub (AXOMAT1C/avos-tv) & leere Cache…",
+      search_title: "YouTube in AVOS suchen", search_body: "Suchbegriff eingeben – Ergebnisse erscheinen direkt als Kacheln in AVOS:",
+      upd_title: "AVOS TV Update", upd_checking: "Prüfe GitHub (AXOMAT1C/avos-tv) & neueste Commit-SHA…",
       upd_reloading: "Neueste Version gefunden ({ver}). Lade Oberfläche neu…", upd_failed: "Lade aktuelle Oberfläche neu…",
       host_online: "Online", host_standalone: "Standalone (PC aus)", radio_playing: "Läuft"
     },
     pl: {
       days: ["Ndz", "Pon", "Wt", "Śr", "Czw", "Pt", "Sob"],
       months: ["Sty", "Lut", "Mar", "Kwi", "Maj", "Cze", "Lip", "Sie", "Wrz", "Paź", "Lis", "Gru"],
-      nav_overview: "Przegląd", nav_media: "TV i Radio", nav_plkino: "Polskie Kino", nav_pcnews: "PC i News", nav_system: "System",
+      nav_overview: "Przegląd", nav_youtube: "YouTube", nav_media: "TV i Radio", nav_plkino: "Polskie Kino", nav_pcnews: "PC i News", nav_apis: "APIs i WS", nav_system: "System",
       kpi_weather: "POGODA LIVE", kpi_host: "KOMPUTER AVOS", kpi_ip: "STAŁE IP TV", kpi_ip_sub: "Priorytet FRITZ!Box aktywny", kpi_radio: "RADIO LIVE",
       radio_idle: "Gotowe", checking: "Sprawdzanie…", sec_quick: "Szybki dostęp",
       chip_full: "Pełny ekran", chip_free: "Darmowe", chip_de_ok: "Działa w DE",
+      tile_yt_native_t: "YouTube bezpośrednio w AVOS", tile_yt_native_d: "Szukaj i oglądaj YouTube na pełnym ekranie w AVOS lub uruchom TizenTube bez reklam.",
       tile_rep_desc: "Uruchamia oficjalny stream TV Republika na pełnym ekranie (Powrót = Zamknij).",
       tag_plkino: "FILMY · PL", tile_plkino_title: "Polskie Kino i Mediateki", tile_plkino_desc: "35mm.online, Ninateka, TVP VOD, Player.pl, Polsat Box Go oraz Megogo PL.",
       tile_pcnews_title: "Filmy z PC, Monitor i Newsy", tile_pcnews_desc: "Wiadomości RMF24 i Tagesschau, lokalne filmy z komputera oraz status PC.",
       tile_media_title: "TV na żywo, Mediateki i Radio", tile_media_desc: "TV Republika, ARD, ZDF, RMF FM, Deutschlandfunk oraz radio Ambient.",
-      tile_amb_title: "Tryb Ambient AVOS", tile_amb_desc: "Minimalistyczny wygaszacz z dużym zegarem, datą i pogodą na żywo.",
-      tag_search: "SZUKAJ", tile_search_title: "Szybkie wyszukiwanie", tile_search_desc: "Szukaj filmów i kanałów na YouTube bezpośrednio z telewizora.",
+      tile_apis_title: "AVOS REST-APIs i WebSockets", tile_apis_desc: "Osobna zakładka dla wszystkich REST-API AVOS, OSINT, SSE i WebSocketów.",
+      yt_btn_search: "🔍 Szukaj na YouTube", yt_btn_tt: "▶ TizenTube (bez reklam)",
       sec_media: "TV na żywo (Pełny ekran), Mediateki i Radio",
       m_ard_desc: "Telewizja na żywo, filmy i dokumenty ARD.", m_zdf_desc: "Transmisje ZDF, wiadomości, seriale i filmy.",
       r_rmf_desc: "Najpopularniejsze radio w Polsce – naciśnij OK aby włączyć lub zatrzymać.",
@@ -1053,31 +1236,34 @@ html, body {
       news_title: "Najnowsze wiadomości (RMF24 & Tagesschau)", pc_title: "Komputer AVOS i Lokalne Filmy",
       btn_refresh: "↻ Odśwież", btn_dlna_stop: "⏹ Zatrzymaj DLNA", vid_loading: "Szukam filmów na komputerze…",
       vid_empty: "Brak filmów w folderze Wideo/Pobrane na PC (lub serwer PC jest wyłączony).",
+      sec_apis: "AVOS REST-APIs (Port 8333 / 8095) i WebSockets / SSE na żywo",
+      btn_api_refresh: "↻ Sprawdź API", ws_head: "WebSockets i Strumienie na żywo (SSE)",
       sec_system: "System, Język, Wygląd, Miasto Pogody i Aktualizacja",
       sys_lang_title: "Sprache / Język / Language", sys_theme_title: "Styl AVOS i Tryb Nocny", sys_city_title: "Miasto dla pogody",
       btn_night: "☾ Tryb nocny", sys_info: "Urządzenie, Aktualizacja i Pilot", sys_ui: "Interfejs", sys_model: "Model TV", sys_res: "Rozdzielczość", sys_env: "Środowisko",
-      btn_update: "↻ Pobierz aktualizację AVOS TV", btn_ambient: "Tryb Ambient", btn_search_go: "Szukaj w YouTube",
+      btn_update: "↻ Pobierz aktualizację AVOS TV", btn_ambient: "Tryb Ambient", btn_search_go: "Szukaj w AVOS",
       footer_brand: "AVOS V3.2 Minimal Dark · Połączone myślenie. Kontrolowane działanie.",
-      footer_hint: "Strzałki: Nawigacja · OK: Wybierz · Czerw.: TV Republika · Ziel.: Kino · Żółty: News · Nieb.: Noc",
+      footer_hint: "Czerw.: TV Republika · Ziel.: Kino · Żółty: YouTube · Nieb.: Noc",
       modal_close: "Zamknij (Powrót)", player_exit_hint: "Powrót = Zamknij", ambient_hint: "Naciśnij dowolny przycisk aby wyjść",
-      search_title: "Szybkie wyszukiwanie (YouTube)", search_body: "Wpisz hasło i zatwierdź:",
-      upd_title: "Aktualizacja AVOS TV", upd_checking: "Sprawdzam GitHub (AXOMAT1C/avos-tv) i czyszczę pamięć…",
+      search_title: "Szukaj YouTube w AVOS", search_body: "Wpisz hasło – wyniki pojawią się jako kafelki w AVOS:",
+      upd_title: "Aktualizacja AVOS TV", upd_checking: "Sprawdzam GitHub (AXOMAT1C/avos-tv) i najnowszy commit…",
       upd_reloading: "Znaleziono wersję ({ver}). Przeładowuję…", upd_failed: "Odświeżam aktualny widok…",
       host_online: "Online", host_standalone: "Tryb lokalny (PC wyłączony)", radio_playing: "Gra"
     },
     en: {
       days: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
       months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
-      nav_overview: "Overview", nav_media: "TV & Radio", nav_plkino: "Polish Cinema", nav_pcnews: "PC & News", nav_system: "System",
+      nav_overview: "Overview", nav_youtube: "YouTube", nav_media: "TV & Radio", nav_plkino: "Polish Cinema", nav_pcnews: "PC & News", nav_apis: "APIs & WS", nav_system: "System",
       kpi_weather: "LIVE WEATHER", kpi_host: "AVOS HOST PC", kpi_ip: "STATIC TV IP", kpi_ip_sub: "FRITZ!Box priority active", kpi_radio: "WEBRADIO",
       radio_idle: "Ready", checking: "Checking…", sec_quick: "Quick Access",
       chip_full: "Fullscreen", chip_free: "Free", chip_de_ok: "EU / DE Ready",
+      tile_yt_native_t: "YouTube directly in AVOS", tile_yt_native_d: "Search & watch YouTube fullscreen inside AVOS or launch ad-free TizenTube.",
       tile_rep_desc: "Launches the official TV Republika live stream fullscreen inside AVOS (Back = Exit).",
       tag_plkino: "MOVIES · PL", tile_plkino_title: "Polish Cinema & Libraries", tile_plkino_desc: "35mm.online, Ninateka, TVP VOD, Player.pl, Polsat Box Go, and Megogo PL.",
       tile_pcnews_title: "PC Videos, Monitor & News", tile_pcnews_desc: "Tagesschau & RMF24 headlines, direct PC video playback, and live host stats.",
       tile_media_title: "Live TV, Libraries & Radio", tile_media_desc: "TV Republika, ARD, ZDF, RMF FM, Deutschlandfunk & Ambient Webradio.",
-      tile_amb_title: "AVOS Ambient Mode", tile_amb_desc: "Minimalist fullscreen clock with date and live weather in AVOS Dark style.",
-      tag_search: "SEARCH", tile_search_title: "Quick Search", tile_search_desc: "Search videos, channels, or topics on YouTube straight from your TV.",
+      tile_apis_title: "AVOS REST APIs & WebSockets", tile_apis_desc: "Dedicated live tab for all AVOS Panel REST APIs, OSINT endpoints, SSE & WebSockets.",
+      yt_btn_search: "🔍 Search YouTube", yt_btn_tt: "▶ TizenTube (Ad-Free)",
       sec_media: "Live TV (Fullscreen), Media Libraries & Webradio",
       m_ard_desc: "ARD live TV, movies, and documentaries.", m_zdf_desc: "ZDF live streams, news, series, and movies.",
       r_rmf_desc: "Poland's most popular radio station — press OK to play or pause.",
@@ -1095,15 +1281,17 @@ html, body {
       news_title: "Latest Headlines (Tagesschau & RMF24)", pc_title: "AVOS Host PC & Local Videos",
       btn_refresh: "↻ Refresh", btn_dlna_stop: "⏹ Stop DLNA", vid_loading: "Scanning local PC videos…",
       vid_empty: "No videos found in PC Videos/Downloads folder (or PC host offline).",
+      sec_apis: "AVOS REST APIs (Port 8333 / 8095) & Live WebSockets / SSE",
+      btn_api_refresh: "↻ Check APIs", ws_head: "Live WebSockets & Real-time Streams (SSE)",
       sec_system: "System, Language, Theme, Weather City & Update",
       sys_lang_title: "Sprache / Język / Language", sys_theme_title: "AVOS Theme & Night Mode", sys_city_title: "Weather Location",
       btn_night: "☾ Night Mode", sys_info: "Device, Update & Controls", sys_ui: "Interface", sys_model: "TV Model", sys_res: "Resolution", sys_env: "Runtime",
-      btn_update: "↻ Check & Load AVOS TV Update", btn_ambient: "Ambient Mode", btn_search_go: "Search YouTube",
+      btn_update: "↻ Check & Load AVOS TV Update", btn_ambient: "Ambient Mode", btn_search_go: "Search in AVOS",
       footer_brand: "AVOS V3.2 Minimal Dark · Connected thinking. Controlled action.",
-      footer_hint: "Arrows: Navigate · OK: Select · Red: TV Republika · Green: PL Cinema · Yellow: News · Blue: Night",
+      footer_hint: "Red: TV Republika · Green: PL Cinema · Yellow: YouTube · Blue: Night",
       modal_close: "Close (Back)", player_exit_hint: "Back = Exit", ambient_hint: "Press any key to exit",
-      search_title: "Quick Search (YouTube)", search_body: "Enter search query and confirm:",
-      upd_title: "AVOS TV Update", upd_checking: "Checking GitHub (AXOMAT1C/avos-tv) & refreshing cache…",
+      search_title: "Search YouTube inside AVOS", search_body: "Enter query — results load directly as tiles inside AVOS:",
+      upd_title: "AVOS TV Update", upd_checking: "Checking GitHub (AXOMAT1C/avos-tv) & latest commit SHA…",
       upd_reloading: "Latest version ready ({ver}). Reloading…", upd_failed: "Reloading current view…",
       host_online: "Online", host_standalone: "Standalone (PC offline)", radio_playing: "Playing"
     }
@@ -1131,6 +1319,8 @@ html, body {
   let previousFocus = null;
   let activeRadioUrl = "";
   let latestWeatherText = "-- °C";
+  let ytLoadedOnce = false;
+  let sseConn = null;
 
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.de[key] || key;
@@ -1227,6 +1417,173 @@ html, body {
       });
   }
 
+  function loadYouTube(query) {
+    const q = (query || "4k hdr nature documentary").trim();
+    const st = document.getElementById("yt-status");
+    const grid = document.getElementById("yt-grid");
+    if (st) st.textContent = "Suche YouTube: \"" + q + "\" …";
+    fetch(HOST_BASE + "/api/youtube/search?q=" + encodeURIComponent(q), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        ytLoadedOnce = true;
+        const vids = (d.videos || []).slice(0, 6);
+        if (st) st.textContent = "YouTube · \"" + q + "\" (" + vids.length + " Videos — OK = Vollbild in AVOS)";
+        if (!grid) return;
+        grid.innerHTML = "";
+        vids.forEach(function (v, i) {
+          const btn = document.createElement("button");
+          btn.className = "yt-card focusable";
+          btn.dataset.row = String(2 + Math.floor(i / 3));
+          btn.dataset.col = String(i % 3);
+          btn.dataset.action = "play-embed";
+          btn.dataset.embed = v.embedUrl;
+          btn.dataset.title = v.title;
+          btn.innerHTML =
+            '<div class="yt-thumb-wrap"><img class="yt-thumb" src="' + v.thumb + '" alt="">' +
+            (v.duration ? '<span class="yt-dur">' + v.duration + "</span>" : "") +
+            '</div><div class="yt-title">' + v.title + '</div><div class="yt-chan">' + (v.channel || "YouTube") + "</div>";
+          grid.appendChild(btn);
+        });
+      })
+      .catch(function () {
+        if (st) st.textContent = "AVOS PC-Hub (192.168.178.20:8095) offline — nutze TizenTube oder starte den PC-Hub.";
+      });
+  }
+
+  function launchTizenTube() {
+    const st = document.getElementById("yt-status");
+    try {
+      const ws = new WebSocket("ws://127.0.0.1:8081");
+      let handled = false;
+      ws.onopen = function () {
+        ws.send(JSON.stringify({ type: 1, payload: false })); // Events.GetModules
+      };
+      ws.onmessage = function (ev) {
+        try {
+          const msg = JSON.parse(ev.data);
+          if (Array.isArray(msg.payload)) {
+            const tt = msg.payload.find(function (m) {
+              return (m.appName || "").toLowerCase().indexOf("tizentube") !== -1 || (m.fullName || "").toLowerCase().indexOf("tizentube") !== -1;
+            });
+            if (tt) {
+              handled = true;
+              ws.send(JSON.stringify({ type: 2, payload: tt })); // Events.LaunchModule
+              if (tt.appPath) window.location.href = tt.appPath;
+              ws.close();
+            } else {
+              handled = true;
+              ws.close();
+              window.location.href = "https://www.youtube.com/tv";
+            }
+          }
+        } catch (_) {}
+      };
+      ws.onerror = function () {
+        if (!handled) window.location.href = "https://www.youtube.com/tv";
+      };
+      setTimeout(function () {
+        if (!handled) {
+          try { ws.close(); } catch (_) {}
+          if (st) st.textContent = "Öffne YouTube TV…";
+          window.location.href = "https://www.youtube.com/tv";
+        }
+      }, 2200);
+    } catch (_) {
+      window.location.href = "https://www.youtube.com/tv";
+    }
+  }
+
+  function loadAvosApis() {
+    const restList = document.getElementById("api-rest-list");
+    const head = document.getElementById("api-panel-head");
+    const cons = document.getElementById("api-console");
+    fetch(HOST_BASE + "/api/avos/summary", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (head) {
+          head.textContent = "AVOS REST-APIs (" + (d.panelOnline ? "v" + d.panelVersion + " · Online" : "Offline") + ")";
+        }
+        if (restList) {
+          restList.innerHTML = "";
+          (d.publicApis || []).slice(0, 5).forEach(function (api) {
+            const row = document.createElement("div");
+            row.className = "api-row";
+            row.innerHTML = "<span>GET " + api.path + '</span><span class="api-badge ' + (api.ok ? "ok" : "err") + '">' + (api.ok ? "200 · " + api.ms + "ms" : "OFF") + "</span>";
+            restList.appendChild(row);
+          });
+          (d.protectedCatalog || []).slice(0, 4).forEach(function (api) {
+            const row = document.createElement("div");
+            row.className = "api-row";
+            row.innerHTML = "<span>" + api.method + " " + api.path + '</span><span class="api-badge lock">' + api.type + " · 2FA</span>";
+            restList.appendChild(row);
+          });
+        }
+        if (cons && !cons.dataset.hasLive) {
+          cons.textContent = "AVOS Panel: " + (d.panelOnline ? "ONLINE (v" + d.panelVersion + ", Uptime " + d.panelUptimeSec + "s)" : "OFFLINE") +
+            "\nPublic REST: " + (d.publicApis || []).length + " | Protected REST/SSE (2FA): " + (d.protectedCatalog || []).length;
+        }
+      })
+      .catch(function () {
+        if (restList) restList.innerHTML = '<div class="api-row"><span>AVOS Hub (192.168.178.20:8095)</span><span class="api-badge err">OFFLINE</span></div>';
+      });
+
+    // Probe TizenBrew local WebSocket directly from TV
+    const tbBadge = document.getElementById("ws-tb-badge");
+    try {
+      const ws = new WebSocket("ws://127.0.0.1:8081");
+      ws.onopen = function () {
+        if (tbBadge) { tbBadge.className = "api-badge ok"; tbBadge.textContent = "CONNECTED"; }
+        ws.close();
+      };
+      ws.onerror = function () {
+        if (tbBadge) { tbBadge.className = "api-badge err"; tbBadge.textContent = "LOCAL ONLY"; }
+      };
+    } catch (_) {}
+
+    // Live SSE Stream from AVOS Hub
+    const sseBadge = document.getElementById("ws-sse-badge");
+    if (!sseConn && window.EventSource) {
+      try {
+        sseConn = new EventSource(HOST_BASE + "/api/events");
+        sseConn.onopen = function () {
+          if (sseBadge) { sseBadge.className = "api-badge ok"; sseBadge.textContent = "STREAMING"; }
+        };
+        sseConn.onmessage = function (ev) {
+          const consEl = document.getElementById("api-console");
+          try {
+            const d = JSON.parse(ev.data);
+            if (consEl && !consEl.dataset.pinned) {
+              consEl.dataset.hasLive = "1";
+              consEl.textContent =
+                "[SSE LIVE " + d.time + "]\n" +
+                "AVOS Panel (:8333): " + (d.panelOnline ? "ONLINE" : "OFFLINE") + "\n" +
+                "Host: " + d.host + " (" + d.cpuCores + " Cores)\n" +
+                "RAM: " + d.memUsedGB + " / " + d.memTotalGB + " GB (" + d.memPct + "%) · Uptime: " + d.uptimeHours + "h";
+            }
+          } catch (_) {}
+        };
+        sseConn.onerror = function () {
+          if (sseBadge) { sseBadge.className = "api-badge err"; sseBadge.textContent = "OFFLINE"; }
+        };
+      } catch (_) {}
+    }
+  }
+
+  function inspectApi(apiPath) {
+    const cons = document.getElementById("api-console");
+    if (!cons) return;
+    cons.dataset.pinned = "1";
+    cons.textContent = "GET " + apiPath + " …";
+    fetch(HOST_BASE + "/api/avos/proxy?path=" + encodeURIComponent(apiPath), { cache: "no-store" })
+      .then(function (r) { return r.text(); })
+      .then(function (txt) {
+        try { cons.textContent = JSON.stringify(JSON.parse(txt), null, 2); }
+        catch (_) { cons.textContent = txt.slice(0, 600); }
+        setTimeout(function () { delete cons.dataset.pinned; }, 12000);
+      })
+      .catch(function (e) { cons.textContent = "ERR: " + e.message; });
+  }
+
   function loadHostAndMedia() {
     const sub = document.getElementById("host-status-sub");
     const started = performance.now();
@@ -1244,8 +1601,6 @@ html, body {
         if (sub) sub.innerHTML = '<span class="dot warn"></span>' + t("host_standalone");
       });
 
-    // News via local hub (Tagesschau + RMF24) with direct Tagesschau fallback
-    const newsEl = document.getElementById("news-list");
     fetch(HOST_BASE + "/api/news", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
@@ -1256,16 +1611,11 @@ html, body {
         fetch("https://www.tagesschau.de/api2u/news/?regions=1")
           .then(function (r) { return r.json(); })
           .then(function (j) {
-            renderNews((j.news || []).slice(0, 5).map(function (n) {
-              return { source: "Tagesschau", title: n.title };
-            }));
+            renderNews((j.news || []).slice(0, 5).map(function (n) { return { source: "Tagesschau", title: n.title }; }));
           })
-          .catch(function () {
-            if (newsEl) newsEl.innerHTML = '<div class="news-item"><div class="news-title">News offline.</div></div>';
-          });
+          .catch(function () {});
       });
 
-    // Local PC Videos
     const vidEl = document.getElementById("video-list");
     fetch(HOST_BASE + "/api/videos", { cache: "no-store" })
       .then(function (r) { return r.json(); })
@@ -1475,6 +1825,8 @@ html, body {
     document.querySelectorAll(".tab-panel").forEach(function (panel) {
       panel.classList.toggle("active", panel.id === "tab-" + tabName);
     });
+    if (tabName === "youtube" && !ytLoadedOnce) loadYouTube("4k hdr nature documentary");
+    if (tabName === "apis") loadAvosApis();
     if (focusPanelFirst) {
       const firstTile = document.querySelector("#tab-" + tabName + " .focusable");
       if (firstTile) { setFocus(firstTile); return; }
@@ -1493,11 +1845,16 @@ html, body {
     else if (action === "play-video") openFullscreenVideo(el.dataset.url, el.dataset.title);
     else if (action === "toggle-radio") toggleRadio(el.dataset.stream, el.dataset.name, el);
     else if (action === "open-ambient") openAmbient();
-    else if (action === "open-search") openModal(t("search_title"), t("search_body"), true);
-    else if (action === "run-search") {
+    else if (action === "open-yt-search") openModal(t("search_title"), t("search_body"), true);
+    else if (action === "run-yt-search") {
       const q = document.getElementById("search-input").value.trim();
-      if (q) window.location.href = "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+      closeModal();
+      if (q) { switchTab("youtube", true); loadYouTube(q); }
     }
+    else if (action === "yt-preset") loadYouTube(el.dataset.query);
+    else if (action === "launch-tizentube") launchTizenTube();
+    else if (action === "refresh-apis") loadAvosApis();
+    else if (action === "inspect-api") inspectApi(el.dataset.path);
     else if (action === "cycle-lang") applyLanguage(LANG_ORDER[(LANG_ORDER.indexOf(currentLang) + 1) % LANG_ORDER.length]);
     else if (action === "set-lang" && el.dataset.lang) applyLanguage(el.dataset.lang);
     else if (action === "set-theme" && el.dataset.theme) applyTheme(el.dataset.theme);
@@ -1563,13 +1920,15 @@ html, body {
       }
     }
     else if (code === 49) switchTab("overview", false);
-    else if (code === 50) switchTab("media", false);
-    else if (code === 51) switchTab("plkino", false);
-    else if (code === 52) switchTab("pcnews", false);
-    else if (code === 53) switchTab("system", false);
+    else if (code === 50) switchTab("youtube", false);
+    else if (code === 51) switchTab("media", false);
+    else if (code === 52) switchTab("plkino", false);
+    else if (code === 53) switchTab("pcnews", false);
+    else if (code === 54) switchTab("apis", false);
+    else if (code === 55) switchTab("system", false);
     else if (code === 403) openFullscreenEmbed("https://www.youtube.com/embed/live_stream?channel=UCc282c_TN8xIba_Z6GaDnQw&autoplay=1&rel=0", "TV Republika — LIVE");
     else if (code === 404) switchTab("plkino", true);
-    else if (code === 405) switchTab("pcnews", true);
+    else if (code === 405) switchTab("youtube", true);
     else if (code === 406) applyNight(!nightMode);
   });
 

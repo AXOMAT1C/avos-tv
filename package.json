@@ -1,7 +1,7 @@
 {
   "name": "avos-tv",
-  "version": "1.4.2",
-  "description": "AVOS V3.2 Minimal Dark TV Suite — Live TV, Polskie Kino, Webradio, Weather, News, PC Videos & DE/PL/EN",
+  "version": "1.5.0",
+  "description": "AVOS V3.2 Minimal Dark TV Suite — Native YouTube/TizenTube, AVOS REST APIs & WebSockets, Live TV, Polskie Kino, Webradio & DE/PL/EN",
   "packageType": "app",
   "appName": "AVOS TV",
   "appPath": "index.html",
