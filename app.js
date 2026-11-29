@@ -193,8 +193,9 @@
     }
     else if (code === 49 || code === 403) switchTab("overview", false);
     else if (code === 50 || code === 404) switchTab("media", false);
-    else if (code === 51 || code === 405) switchTab("network", false);
-    else if (code === 52 || code === 406) switchTab("system", false);
+    else if (code === 51 || code === 405) switchTab("plkino", false);
+    else if (code === 52 || code === 406) switchTab("network", false);
+    else if (code === 53) switchTab("system", false);
   });
 
   document.addEventListener("click", function (e) {

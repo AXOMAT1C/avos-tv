@@ -51,8 +51,9 @@
       <nav class="avos-nav" role="tablist" aria-label="Hauptbereiche">
         <button class="nav-tab focusable active" data-row="0" data-col="0" data-tab="overview" role="tab" aria-selected="true">Überblick</button>
         <button class="nav-tab focusable" data-row="0" data-col="1" data-tab="media" role="tab" aria-selected="false">Medien &amp; TV</button>
-        <button class="nav-tab focusable" data-row="0" data-col="2" data-tab="network" role="tab" aria-selected="false">Netzwerk</button>
-        <button class="nav-tab focusable" data-row="0" data-col="3" data-tab="system" role="tab" aria-selected="false">System</button>
+        <button class="nav-tab focusable" data-row="0" data-col="2" data-tab="plkino" role="tab" aria-selected="false">Polskie Kino</button>
+        <button class="nav-tab focusable" data-row="0" data-col="3" data-tab="network" role="tab" aria-selected="false">Netzwerk</button>
+        <button class="nav-tab focusable" data-row="0" data-col="4" data-tab="system" role="tab" aria-selected="false">System</button>
       </nav>
 
       <div class="clock-block">
@@ -100,13 +101,13 @@
             <div class="tile-desc">Direktstart für YouTube-Wiedergabe im Vollbild oder über TizenBrew.</div>
           </button>
 
-          <button class="tile focusable" data-row="1" data-col="1" data-action="switch-tab" data-target="media">
+          <button class="tile focusable" data-row="1" data-col="1" data-action="switch-tab" data-target="plkino">
             <div class="tile-head">
-              <span class="tile-tag">MEDIEN</span>
-              <span class="status-chip info"><span class="dot info"></span>DE / PL</span>
+              <span class="tile-tag">FILME · PL</span>
+              <span class="status-chip info"><span class="dot info"></span>Legal · VOD</span>
             </div>
-            <div class="tile-title">Mediatheken &amp; Polnisches TV</div>
-            <div class="tile-desc">Schnellstart für ARD, ZDF, TVP Info, Megogo, PolBox und DLNA-Infos.</div>
+            <div class="tile-title">Polskie Kino &amp; Mediatheken</div>
+            <div class="tile-desc">35mm.online, Ninateka, TVP VOD, Player.pl, Polsat Box Go und Megogo PL.</div>
           </button>
 
           <button class="tile focusable" data-row="1" data-col="2" data-action="ping-host">
@@ -185,6 +186,48 @@
             <div class="tile-head"><span class="tile-tag">LOKAL · DLNA</span><span class="status-chip ok"><span class="dot ok"></span>Port 9197</span></div>
             <div class="tile-title">DLNA-Direktstream vom PC</div>
             <div class="tile-desc">Lokale Videos &amp; Web-Streams über AVOS dlna-cast ohne Smart Hub abspielen.</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB: POLSKIE KINO (POLNISCHE FILM-MEDIATHEKEN) -->
+      <section id="tab-plkino" class="tab-panel" aria-label="Polskie Kino">
+        <h2 class="section-title">Polskie Kino &amp; Polnische Film-Mediatheken (Offiziell &amp; Legal)</h2>
+        <div class="tile-grid">
+          <button class="tile focusable" data-row="1" data-col="0" data-action="open-url" data-url="https://35mm.online" data-label="35mm.online">
+            <div class="tile-head"><span class="tile-tag">KOSTENLOS · ARCHIV</span><span class="status-chip ok"><span class="dot ok"></span>Frei · HD</span></div>
+            <div class="tile-title">35mm.online</div>
+            <div class="tile-desc">Offizielles polnisches Filmarchiv (WFDiF): hunderte restaurierte polnische Spielfilme &amp; Klassiker kostenlos.</div>
+          </button>
+
+          <button class="tile focusable" data-row="1" data-col="1" data-action="open-url" data-url="https://ninateka.pl" data-label="Ninateka">
+            <div class="tile-head"><span class="tile-tag">KOSTENLOS · FINA</span><span class="status-chip ok"><span class="dot ok"></span>Frei</span></div>
+            <div class="tile-title">Ninateka.pl</div>
+            <div class="tile-desc">Offizielle kostenlose polnische Mediathek für Filme, Dokus, Theater und Kultur (FINA).</div>
+          </button>
+
+          <button class="tile focusable" data-row="1" data-col="2" data-action="open-url" data-url="https://vod.tvp.pl" data-label="TVP VOD">
+            <div class="tile-head"><span class="tile-tag">MEDIATHEK PL</span><span class="status-chip info"><span class="dot info"></span>TVP</span></div>
+            <div class="tile-title">TVP VOD</div>
+            <div class="tile-desc">Polnische Filme, Serien und Produktionen des öffentlich-rechtlichen TVP.</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="0" data-action="open-url" data-url="https://player.pl" data-label="Player.pl">
+            <div class="tile-head"><span class="tile-tag">VOD · FILME</span><span class="status-chip info"><span class="dot info"></span>TVN</span></div>
+            <div class="tile-title">Player.pl</div>
+            <div class="tile-desc">Große polnische Film- und Serien-Mediathek (offizielles TVN / Discovery Portal).</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="1" data-action="open-url" data-url="https://polsatboxgo.pl" data-label="Polsat Box Go">
+            <div class="tile-head"><span class="tile-tag">VOD · FILME</span><span class="status-chip info"><span class="dot info"></span>Polsat</span></div>
+            <div class="tile-title">Polsat Box Go</div>
+            <div class="tile-desc">Polnische Spielfilme, Serien-Mediathek und Live-Kanäle.</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="2" data-action="open-url" data-url="https://megogo.net/pl" data-label="Megogo PL">
+            <div class="tile-head"><span class="tile-tag">VOD · DE LIZENZIERT</span><span class="status-chip ok"><span class="dot ok"></span>In DE aktiv</span></div>
+            <div class="tile-title">Megogo PL</div>
+            <div class="tile-desc">Polnische Filme, Serien und TV-Pakete – offiziell auch aus Deutschland nutzbar.</div>
           </button>
         </div>
       </section>
