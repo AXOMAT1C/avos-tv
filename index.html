@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920, initial-scale=1">
+  <title>AVOS TV — Schaltzentrale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="avos-shell">
+    <header class="avos-header" role="banner">
+      <div class="brand-block">
+        <svg class="avos-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 320" aria-label="AVOS">
+          <g transform="translate(24 15) scale(0.5937500)">
+            <defs>
+              <linearGradient id="aFront" x1="0%" y1="68%" x2="100%" y2="20%">
+                <stop offset="0" stop-color="#00D6EF"/>
+                <stop offset="0.45" stop-color="#159DFF"/>
+                <stop offset="0.75" stop-color="#7F78EE"/>
+                <stop offset="1" stop-color="#BD40E9"/>
+              </linearGradient>
+              <linearGradient id="aRight" x1="15%" y1="10%" x2="100%" y2="90%">
+                <stop offset="0" stop-color="#B7D0FF"/>
+                <stop offset="0.38" stop-color="#827FF2"/>
+                <stop offset="1" stop-color="#A63ADE"/>
+              </linearGradient>
+              <linearGradient id="aCross" x1="5%" y1="85%" x2="100%" y2="10%">
+                <stop offset="0" stop-color="#2334CA"/>
+                <stop offset="0.45" stop-color="#6C74EC"/>
+                <stop offset="0.70" stop-color="#B4A5FA"/>
+                <stop offset="1" stop-color="#E1DBFF"/>
+              </linearGradient>
+            </defs>
+            <path d="M77 422 L196 115 C214 68 231 53 255 53 C270 53 284 62 297 79 L435 422 L365 422 L258 143 Q252 128 246 143 L152 422 Z" fill="url(#aFront)"/>
+            <path d="M255 53 C275 53 294 68 311 103 L435 422 L365 422 L258 143 Q252 128 246 143 L210 240 L196 115 C213 70 231 53 255 53 Z" fill="url(#aRight)" opacity="0.92"/>
+            <path d="M113 422 Q172 415 210 375 C263 320 297 284 351 296 C392 305 416 350 435 422 C397 388 371 351 339 341 C304 329 275 349 235 382 C196 413 154 426 113 422 Z" fill="url(#aCross)"/>
+          </g>
+          <path d="M364 62 V265" stroke="#F5F7FA" stroke-opacity=".33" stroke-width="2"/>
+          <g transform="translate(400 96) scale(1.428571)">
+            <g fill="none" stroke="#F5F7FA" stroke-width="15" stroke-linejoin="bevel" stroke-linecap="square">
+              <path d="M10 85 L60 8 L110 85"/>
+              <path d="M139 8 L186 85 L234 8"/>
+              <path d="M275 8 H346 Q357 8 357 20 V73 Q357 85 345 85 H276 Q264 85 264 73 V20 Q264 8 275 8 Z"/>
+              <path d="M473 8 H402 Q389 8 389 20 V36 Q389 45 403 45 H459 Q475 45 475 57 V72 Q475 85 461 85 H387"/>
+            </g>
+          </g>
+        </svg>
+        <span class="badge-pill">TV · V3.2 MINIMAL DARK</span>
+      </div>
+
+      <nav class="avos-nav" role="tablist" aria-label="Hauptbereiche">
+        <button class="nav-tab focusable active" data-row="0" data-col="0" data-tab="overview" role="tab" aria-selected="true">Überblick</button>
+        <button class="nav-tab focusable" data-row="0" data-col="1" data-tab="media" role="tab" aria-selected="false">Medien &amp; TV</button>
+        <button class="nav-tab focusable" data-row="0" data-col="2" data-tab="network" role="tab" aria-selected="false">Netzwerk</button>
+        <button class="nav-tab focusable" data-row="0" data-col="3" data-tab="system" role="tab" aria-selected="false">System</button>
+      </nav>
+
+      <div class="clock-block">
+        <div id="clock-time" class="clock-time">--:--</div>
+        <div id="clock-date" class="clock-date">---</div>
+      </div>
+    </header>
+
+    <div class="accent-rule" aria-hidden="true"></div>
+
+    <main id="main-content" class="avos-main" role="main">
+      <!-- TAB: ÜBERBLICK -->
+      <section id="tab-overview" class="tab-panel active" aria-label="Überblick">
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-label">GERÄT</div>
+            <div class="kpi-value">Samsung 6 Series</div>
+            <div class="kpi-sub"><span class="dot ok"></span>GU50TU6979UXZG · 4K Tizen</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">FESTE TV-IP</div>
+            <div class="kpi-value mono">192.168.178.26</div>
+            <div class="kpi-sub"><span class="dot ok"></span>FRITZ!Box Priorisierung aktiv</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">AVOS HOST PC</div>
+            <div id="host-status-val" class="kpi-value mono">192.168.178.20</div>
+            <div id="host-status-sub" class="kpi-sub"><span class="dot info"></span>Prüfe Verbindung…</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">STEUERUNG</div>
+            <div class="kpi-value">TizenBrew</div>
+            <div class="kpi-sub"><span class="dot ok"></span>Lokal · 127.0.0.1</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">Schnellzugriff</h2>
+        <div class="tile-grid">
+          <button class="tile focusable" data-row="1" data-col="0" data-action="open-url" data-url="https://www.youtube.com/tv" data-label="YouTube TV">
+            <div class="tile-head">
+              <span class="tile-tag">STREAMING</span>
+              <span class="status-chip ok"><span class="dot ok"></span>Bereit</span>
+            </div>
+            <div class="tile-title">YouTube TV / TizenTube</div>
+            <div class="tile-desc">Direktstart für YouTube-Wiedergabe im Vollbild oder über TizenBrew.</div>
+          </button>
+
+          <button class="tile focusable" data-row="1" data-col="1" data-action="switch-tab" data-target="media">
+            <div class="tile-head">
+              <span class="tile-tag">MEDIEN</span>
+              <span class="status-chip info"><span class="dot info"></span>DE / PL</span>
+            </div>
+            <div class="tile-title">Mediatheken &amp; Polnisches TV</div>
+            <div class="tile-desc">Schnellstart für ARD, ZDF, TVP Info, Megogo, PolBox und DLNA-Infos.</div>
+          </button>
+
+          <button class="tile focusable" data-row="1" data-col="2" data-action="ping-host">
+            <div class="tile-head">
+              <span class="tile-tag">DIAGNOSE</span>
+              <span class="status-chip ok"><span class="dot ok"></span>Live</span>
+            </div>
+            <div class="tile-title">AVOS Host &amp; Latenz prüfen</div>
+            <div class="tile-desc">Misst die aktuelle Antwortzeit zum PC (192.168.178.20) im Heimnetz.</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="0" data-action="switch-tab" data-target="network">
+            <div class="tile-head">
+              <span class="tile-tag">HEIMNETZ</span>
+              <span class="status-chip ok"><span class="dot ok"></span>FRITZ!Box 7590</span>
+            </div>
+            <div class="tile-title">Netzwerk &amp; WLAN-Status</div>
+            <div class="tile-desc">Feste IP, Priorisierung, DLNA-Renderer-Port 9197 und WLAN-Hinweise.</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="1" data-action="open-url" data-url="http://192.168.178.20:8095/" data-label="AVOS Live Server">
+            <div class="tile-head">
+              <span class="tile-tag">WORKSTATION</span>
+              <span class="status-chip info"><span class="dot info"></span>LAN</span>
+            </div>
+            <div class="tile-title">AVOS Live-Ansicht neu laden</div>
+            <div class="tile-desc">Synchronisiert Live-Statusdaten direkt vom AVOS Host-Rechner.</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="2" data-action="switch-tab" data-target="system">
+            <div class="tile-head">
+              <span class="tile-tag">SYSTEM</span>
+              <span class="status-chip ok"><span class="dot ok"></span>Tizen 5.5</span>
+            </div>
+            <div class="tile-title">System &amp; Fernbedienung</div>
+            <div class="tile-desc">Geräte-ID, Bildschirmauflösung und Tastenbelegung für die Samsung-Fernbedienung.</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB: MEDIEN & TV -->
+      <section id="tab-media" class="tab-panel" aria-label="Medien und TV">
+        <h2 class="section-title">Streaming, Mediatheken &amp; Polnisches TV (Legal)</h2>
+        <div class="tile-grid">
+          <button class="tile focusable" data-row="1" data-col="0" data-action="open-url" data-url="https://www.youtube.com/tv" data-label="YouTube TV">
+            <div class="tile-head"><span class="tile-tag">VIDEO</span><span class="status-chip ok"><span class="dot ok"></span>4K</span></div>
+            <div class="tile-title">YouTube TV</div>
+            <div class="tile-desc">Offizielle TV-Oberfläche (für werbefreie Nutzung direkt TizenTube in TizenBrew öffnen).</div>
+          </button>
+
+          <button class="tile focusable" data-row="1" data-col="1" data-action="open-url" data-url="https://www.ardmediathek.de" data-label="ARD Mediathek">
+            <div class="tile-head"><span class="tile-tag">MEDIATHEK DE</span><span class="status-chip ok"><span class="dot ok"></span>Frei</span></div>
+            <div class="tile-title">ARD Mediathek</div>
+            <div class="tile-desc">Live-TV und Sendungen der ARD direkt im Vollbild öffnen.</div>
+          </button>
+
+          <button class="tile focusable" data-row="1" data-col="2" data-action="open-url" data-url="https://www.zdf.de" data-label="ZDF Mediathek">
+            <div class="tile-head"><span class="tile-tag">MEDIATHEK DE</span><span class="status-chip ok"><span class="dot ok"></span>Frei</span></div>
+            <div class="tile-title">ZDF Mediathek</div>
+            <div class="tile-desc">ZDF Live-Streams, Nachrichten und Dokumentationen.</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="0" data-action="open-url" data-url="https://tvpworld.com" data-label="TVP World">
+            <div class="tile-head"><span class="tile-tag">POLNISCHES TV</span><span class="status-chip info"><span class="dot info"></span>International</span></div>
+            <div class="tile-title">TVP World / News</div>
+            <div class="tile-desc">Internationaler TVP-Kanal ohne regionales Geoblocking in Deutschland.</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="1" data-action="open-url" data-url="https://megogo.net/pl" data-label="Megogo PL">
+            <div class="tile-head"><span class="tile-tag">POLNISCHES TV</span><span class="status-chip info"><span class="dot info"></span>DE lizenziert</span></div>
+            <div class="tile-title">Megogo / PolBox / Sweet.tv</div>
+            <div class="tile-desc">Offizielle Streaming-Plattformen für polnisches Fernsehen in Deutschland.</div>
+          </button>
+
+          <button class="tile focusable" data-row="2" data-col="2" data-action="show-modal" data-title="DLNA-Streaming ohne Smart Hub" data-body="Der DLNA-Empfänger dieses Fernsehers läuft fest auf 192.168.178.26:9197. Vom PC aus startest du lokale Videos oder Internet-Links direkt über F:\AVOS\AVOS-0.2.1-RC\scripts\dlna-cast.cmd play &quot;&lt;Datei-oder-URL&gt;&quot;.">
+            <div class="tile-head"><span class="tile-tag">LOKAL · DLNA</span><span class="status-chip ok"><span class="dot ok"></span>Port 9197</span></div>
+            <div class="tile-title">DLNA-Direktstream vom PC</div>
+            <div class="tile-desc">Lokale Videos &amp; Web-Streams über AVOS dlna-cast ohne Smart Hub abspielen.</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB: NETZWERK -->
+      <section id="tab-network" class="tab-panel" aria-label="Netzwerk">
+        <h2 class="section-title">Heimnetz &amp; Verbindung (FRITZ!Box 7590)</h2>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <h3>Netzwerk-Konfiguration</h3>
+            <dl class="kv-list">
+              <div><dt>TV Hostname</dt><dd class="mono">Samsung.fritz.box</dd></div>
+              <div><dt>Feste TV-IP</dt><dd class="mono">192.168.178.26</dd></div>
+              <div><dt>WLAN MAC</dt><dd class="mono">80:8A:BD:49:DE:C1</dd></div>
+              <div><dt>Router</dt><dd class="mono">192.168.178.1 (FRITZ!Box 7590)</dd></div>
+              <div><dt>AVOS Host PC</dt><dd class="mono">192.168.178.20 (LAN 1 Gbit/s)</dd></div>
+              <div><dt>Priorisierung</dt><dd><span class="dot ok"></span>Aktiv (Priorisierte Anwendungen)</dd></div>
+            </dl>
+          </div>
+
+          <div class="detail-card">
+            <h3>Live-Verbindungstest</h3>
+            <p class="detail-text">Prüft die direkte Verbindung zwischen deinem Fernseher und dem AVOS Host-PC im lokalen Netz.</p>
+            <div id="net-log" class="terminal-box">Bereit für Messung. Wähle „Latenz jetzt messen“.</div>
+            <div class="action-row">
+              <button class="btn-primary focusable" data-row="1" data-col="0" data-action="ping-host">Latenz jetzt messen</button>
+              <button class="btn-secondary focusable" data-row="1" data-col="1" data-action="switch-tab" data-target="overview">Zurück zum Überblick</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SYSTEM -->
+      <section id="tab-system" class="tab-panel" aria-label="System">
+        <h2 class="section-title">System &amp; AVOS Design-System</h2>
+        <div class="detail-grid">
+          <div class="detail-card">
+            <h3>Geräte- und Laufzeitdaten</h3>
+            <dl class="kv-list">
+              <div><dt>Oberfläche</dt><dd>AVOS TV · V3.2 Minimal Dark</dd></div>
+              <div><dt>TV-Modell</dt><dd class="mono" id="sys-model">GU50TU6979UXZG (Tizen 5.5)</dd></div>
+              <div><dt>Auflösung</dt><dd class="mono" id="sys-res">--</dd></div>
+              <div><dt>Laufzeitumgebung</dt><dd class="mono" id="sys-env">--</dd></div>
+              <div><dt>User-Agent</dt><dd class="mono small" id="sys-ua">--</dd></div>
+            </dl>
+          </div>
+
+          <div class="detail-card">
+            <h3>Fernbedienungs-Steuerung</h3>
+            <dl class="kv-list">
+              <div><dt>Pfeiltasten</dt><dd>Navigation zwischen Tabs &amp; Kacheln</dd></div>
+              <div><dt>OK / Enter</dt><dd>Aktion oder App öffnen</dd></div>
+              <div><dt>Zurück (Return)</dt><dd>Dialog schließen / zum Überblick</dd></div>
+              <div><dt>Tasten 1 – 4</dt><dd>Direktwechsel der vier Hauptbereiche</dd></div>
+            </dl>
+            <div class="action-row">
+              <button class="btn-secondary focusable" data-row="1" data-col="0" data-action="switch-tab" data-target="overview">Zurück zum Überblick</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="avos-footer">
+      <span><span class="dot ok"></span>AVOS V3.2 Minimal Dark · Verbunden denken. Kontrolliert handeln.</span>
+      <span class="mono" id="footer-hint">Pfeiltasten: Navigieren · OK: Auswählen · Zurück: Übersicht</span>
+    </footer>
+  </div>
+
+  <!-- MODAL -->
+  <div id="avos-modal" class="modal-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title">Hinweis</h3>
+      <p id="modal-body"></p>
+      <button id="modal-close" class="btn-primary focusable" data-action="close-modal">Schließen (OK / Zurück)</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
