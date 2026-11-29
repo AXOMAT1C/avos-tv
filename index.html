@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
-  <title>AVOS TV — 4K UHD Schaltzentrale v1.7.0</title>
+  <title>AVOS TV — 4K UHD Schaltzentrale v1.8.0</title>
   <style>
 @font-face {
   font-family: "AVOS Sans";
@@ -768,6 +768,226 @@ html, body {
   margin-top: 8px;
 }
 
+/* 4K OSINT Live-Board & AI Status Widgets Overlay */
+.osint-overlay {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: #050506;
+  z-index: 115;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 46px 22px 46px;
+}
+.osint-overlay[hidden] { display: none; }
+
+.osint-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.osint-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 14px;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.osint-body {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-gap: 18px;
+  gap: 18px;
+  flex: 1;
+  min-height: 0;
+}
+
+.osint-radar-card {
+  background: #0B0C10;
+  border: 1px solid var(--avos-border-soft);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.osint-radar-canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  background: #050609;
+  border: 1px solid #1C1F28;
+  border-radius: 12px;
+  display: block;
+}
+
+.osint-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ai-widget-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 10px;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.ai-widget {
+  background: #0D0E12;
+  border: 1px solid var(--avos-border-soft);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+
+.ai-widget-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ai-widget-sub {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--avos-muted);
+}
+
+.osint-feed {
+  flex: 1;
+  overflow: hidden;
+  background: #0B0C10;
+  border: 1px solid var(--avos-border-soft);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+/* AVOS Wallpaper Engine Fullscreen Overlay */
+.wallpaper-overlay {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background: #000000;
+  z-index: 125;
+  overflow: hidden;
+}
+.wallpaper-overlay[hidden] { display: none; }
+
+.wp-canvas,
+.wp-video {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wp-photo-layer {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  transform: scale(1.0);
+}
+
+.wp-photo-layer.visible {
+  opacity: 1;
+  animation: wpKenBurns 11s ease-in-out forwards;
+}
+
+@keyframes wpKenBurns {
+  0% { transform: scale(1.0) translate(0, 0); }
+  100% { transform: scale(1.09) translate(-1.5%, -1%); }
+}
+
+.wp-hud {
+  position: absolute;
+  left: 56px;
+  bottom: 48px;
+  z-index: 5;
+  background: rgba(5, 5, 6, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 18px 26px;
+  min-width: 340px;
+}
+.wp-hud[hidden] { display: none; }
+
+.wp-hud-time {
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-hud-meta {
+  font-size: 18px;
+  color: #D5DCE6;
+  margin-top: 8px;
+}
+
+.wp-hud-scene {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--avos-accent);
+  margin-top: 8px;
+}
+
+.wp-bar {
+  position: absolute;
+  top: 24px;
+  right: 36px;
+  z-index: 6;
+  background: rgba(5, 5, 6, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #D5DCE6;
+}
+
+.media-mode-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.media-mode-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #14151A;
+  color: var(--avos-muted);
+  border: 2px solid var(--avos-border-soft);
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin-right: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.media-mode-btn.active {
+  color: var(--avos-text);
+  border-color: var(--avos-border);
+  background: #1D1F26;
+}
+
+.media-mode-btn.focused,
+.media-mode-btn:focus {
+  outline: none;
+  border-color: var(--avos-accent);
+  color: var(--avos-text);
+}
+
 </style>
 </head>
 <body>
@@ -809,7 +1029,7 @@ html, body {
             </g>
           </g>
         </svg>
-        <span id="version-pill" class="badge-pill">TV v1.7.0</span>
+        <span id="version-pill" class="badge-pill">TV v1.8.0</span>
       </div>
 
       <nav class="avos-nav" role="tablist" aria-label="Navigation">
@@ -1030,13 +1250,19 @@ html, body {
           </div>
 
           <div class="detail-card">
-            <h3 data-i18n="pc_title">AVOS Host PC &amp; Lokale Videos</h3>
-            <dl class="kv-list" style="margin-bottom:12px;">
+            <h3 data-i18n="pc_title">AVOS Host PC &amp; Medienbibliothek (lokik)</h3>
+            <dl class="kv-list" style="margin-bottom:10px;">
               <div><dt>Host / IP</dt><dd class="mono" id="pc-host">192.168.178.20</dd></div>
               <div><dt>RAM / Uptime</dt><dd class="mono" id="pc-stats">--</dd></div>
             </dl>
+            <div class="media-mode-row">
+              <button id="mm-videos" class="media-mode-btn active focusable" data-row="1" data-col="2" data-action="pc-media-mode" data-mode="videos">🎬 Videos</button>
+              <button id="mm-photos" class="media-mode-btn focusable" data-row="1" data-col="3" data-action="pc-media-mode" data-mode="photos">🖼 Bilder (4K)</button>
+              <button id="mm-music" class="media-mode-btn focusable" data-row="1" data-col="4" data-action="pc-media-mode" data-mode="music">🎵 Musik</button>
+              <button class="media-mode-btn focusable" data-row="1" data-col="5" data-action="open-wallpaper" data-scene="aurora">🌌 Wallpaper</button>
+            </div>
             <div id="video-list" class="video-list">
-              <div class="news-item"><div class="news-title" data-i18n="vid_loading">Suche lokale PC-Videos…</div></div>
+              <div class="news-item"><div class="news-title" data-i18n="vid_loading">Suche lokale PC-Medien…</div></div>
             </div>
           </div>
         </div>
@@ -1052,9 +1278,10 @@ html, body {
               <div class="api-row"><span>Lade AVOS REST-APIs…</span><span class="api-badge lock">WAIT</span></div>
             </div>
             <div class="action-row">
-              <button class="btn-primary focusable" data-row="1" data-col="0" data-action="refresh-apis" data-i18n="btn_api_refresh">↻ APIs prüfen</button>
-              <button class="btn-secondary focusable" data-row="1" data-col="1" data-action="inspect-api" data-path="/api/site/status">/site/status</button>
-              <button class="btn-secondary focusable" data-row="1" data-col="2" data-action="inspect-api" data-path="/api/osint/satellites/total">/osint/satellites</button>
+              <button class="btn-primary focusable" data-row="1" data-col="0" data-action="open-osint">🛰 4K OSINT Board</button>
+              <button class="btn-secondary focusable" data-row="1" data-col="1" data-action="refresh-apis" data-i18n="btn_api_refresh">↻ APIs prüfen</button>
+              <button class="btn-secondary focusable" data-row="1" data-col="2" data-action="inspect-api" data-path="/api/site/status">/site/status</button>
+              <button class="btn-secondary focusable" data-row="1" data-col="3" data-action="inspect-api" data-path="/api/osint/satellites/total">/osint</button>
             </div>
           </div>
 
@@ -1102,7 +1329,7 @@ html, body {
           <div class="detail-card">
             <h3 data-i18n="sys_info">Gerät, Update &amp; Steuerung</h3>
             <dl class="kv-list">
-              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.7.0</dd></div>
+              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.8.0</dd></div>
               <div><dt data-i18n="sys_model">TV-Modell</dt><dd class="mono" id="sys-model">GU50TU6979UXZG (Tizen 5.5)</dd></div>
               <div><dt data-i18n="sys_res">Auflösung</dt><dd class="mono" id="sys-res">--</dd></div>
               <div><dt>TV / Host IP</dt><dd class="mono">192.168.178.26 / .20</dd></div>
@@ -1112,7 +1339,8 @@ html, body {
             <div class="action-row" style="margin-top:14px;">
               <button id="btn-update-main" class="btn-primary focusable" data-row="4" data-col="0" data-action="check-update" data-i18n="btn_update">↻ Silent Update</button>
               <button id="silent-auto-btn" class="btn-secondary focusable" data-row="4" data-col="1" data-action="toggle-silent-update">Auto: AN</button>
-              <button class="btn-secondary focusable" data-row="4" data-col="2" data-action="open-ambient" data-i18n="btn_ambient">Ambient</button>
+              <button class="btn-secondary focusable" data-row="4" data-col="2" data-action="open-wallpaper" data-scene="aurora">🌌 Wallpaper</button>
+              <button class="btn-secondary focusable" data-row="4" data-col="3" data-action="open-ambient" data-i18n="btn_ambient">Ambient</button>
             </div>
           </div>
         </div>
@@ -1149,6 +1377,68 @@ html, body {
     <video id="player-video" class="player-video" controls autoplay hidden></video>
   </div>
 
+  <!-- 4K OSINT LIVE-BOARD & AI STATUS WIDGETS -->
+  <div id="osint-overlay" class="osint-overlay" hidden>
+    <div class="osint-top">
+      <div>
+        <span style="font-size:24px;font-weight:700;">🛰 AVOS 4K OSINT Live-Board &amp; KI-Widgets</span>
+        <span id="osint-meta" class="badge-pill">Live</span>
+      </div>
+      <span class="mono" style="color:#9EA3AD;font-size:15px;">OK = Aktualisieren · Zurück = Beenden</span>
+    </div>
+    <div class="osint-kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">FLÜGE ÜBER BERLIN</div>
+        <div id="osint-kpi-flights" class="kpi-value">--</div>
+        <div id="osint-kpi-flights-src" class="kpi-sub"><span class="dot info"></span>Lade Radar…</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ERDBEBEN GLOBAL (M2.5+)</div>
+        <div id="osint-kpi-quakes" class="kpi-value">--</div>
+        <div id="osint-kpi-quakes-src" class="kpi-sub"><span class="dot info"></span>Lade Seismik…</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ISS LIVE-TELEMETRIE</div>
+        <div id="osint-kpi-iss" class="kpi-value mono">--</div>
+        <div id="osint-kpi-iss-sub" class="kpi-sub"><span class="dot ok"></span>Orbit 420 km</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">AVOS PANEL CORE</div>
+        <div id="osint-kpi-panel" class="kpi-value mono">--</div>
+        <div id="osint-kpi-panel-sub" class="kpi-sub"><span class="dot ok"></span>127.0.0.1:8333</div>
+      </div>
+    </div>
+    <div class="osint-body">
+      <div class="osint-radar-card">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;color:#9EA3AD;">
+          <span>BERLIN LUFTRAUM-RADAR (51.8°–53.2° N · 12.4°–14.4° E)</span>
+          <span class="mono" style="color:#00D6EF">LIVE VECTOR</span>
+        </div>
+        <canvas id="osint-radar" class="osint-radar-canvas" width="960" height="560"></canvas>
+      </div>
+      <div class="osint-side">
+        <div id="osint-ai-widgets" class="ai-widget-grid"></div>
+        <div id="osint-feed" class="osint-feed">
+          <div class="api-row"><span>Lade Live-Flüge &amp; Erdbeben…</span><span class="api-badge lock">WAIT</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AVOS WALLPAPER ENGINE (LIVE ANIMATED SCENES + 4K PC PHOTOS + VIDEO LOOP) -->
+  <div id="wallpaper-overlay" class="wallpaper-overlay" hidden>
+    <canvas id="wp-canvas" class="wp-canvas" width="1280" height="720"></canvas>
+    <div id="wp-photo-a" class="wp-photo-layer"></div>
+    <div id="wp-photo-b" class="wp-photo-layer"></div>
+    <video id="wp-video" class="wp-video" muted loop playsinline hidden></video>
+    <div id="wp-bar" class="wp-bar">◄/► Szene · ▲/▼ Uhr · OK Weiter/Pause · Zurück Beenden</div>
+    <div id="wp-hud" class="wp-hud">
+      <div id="wp-hud-time" class="wp-hud-time">--:--</div>
+      <div id="wp-hud-meta" class="wp-hud-meta">--</div>
+      <div id="wp-hud-scene" class="wp-hud-scene">AVOS WALLPAPER ENGINE · AURORA</div>
+    </div>
+  </div>
+
   <!-- AVOS AMBIENT MODE (manual only) -->
   <div id="ambient-overlay" class="ambient-overlay" hidden>
     <div id="ambient-time" class="ambient-time">--:--</div>
@@ -1163,7 +1453,7 @@ html, body {
 (function () {
   "use strict";
 
-  const APP_VERSION = "1.7.0";
+  const APP_VERSION = "1.8.0";
   const HOST_BASE = "http://192.168.178.20:8095";
   const LANG_ORDER = ["de", "pl", "en"];
   const CITIES = {
@@ -1337,6 +1627,32 @@ html, body {
   let modalOpen = false;
   let playerOpen = false;
   let ambientOpen = false;
+  let osintOpen = false;
+  let wallpaperOpen = false;
+  let osintTimer = null;
+  let pcMediaMode = "videos";
+  let cachedPcPhotos = [];
+  let cachedPcVideos = [];
+  const WP_SCENES = ["aurora", "matrix", "starfield", "synthwave", "photos", "video"];
+  const WP_LABELS = {
+    aurora: "AVOS AURORA",
+    matrix: "CYBER MATRIX",
+    starfield: "DEEP SPACE STARFIELD",
+    synthwave: "NEON SYNTHWAVE GRID",
+    photos: "4K PC-FOTOS (KEN BURNS)",
+    video: "PC VIDEO-LOOP WALLPAPER"
+  };
+  let wpSceneIdx = 0;
+  let wpRaf = null;
+  let wpPhotoTimer = null;
+  let wpPhotoIdx = 0;
+  let wpVideoIdx = 0;
+  let wpPhotoToggle = false;
+  let wpPaused = false;
+  let wpHudVisible = true;
+  let wpTick = 0;
+  let wpMatrixDrops = [];
+  let wpStars = [];
   let previousFocus = null;
   let activeRadioUrl = "";
   let latestWeatherText = "-- °C";
@@ -1397,6 +1713,10 @@ html, body {
     document.getElementById("clock-date").textContent = dateStr;
     document.getElementById("ambient-time").textContent = timeStr;
     document.getElementById("ambient-date").textContent = dateStr;
+    const wpTime = document.getElementById("wp-hud-time");
+    const wpMeta = document.getElementById("wp-hud-meta");
+    if (wpTime) wpTime.textContent = timeStr;
+    if (wpMeta) wpMeta.textContent = dateStr + " · " + latestWeatherText;
   }
 
   function weatherLabel(code) {
@@ -1539,6 +1859,8 @@ html, body {
     } else if (d.cmd === "stop") {
       if (playerOpen) closeFullscreenPlayer();
       if (ambientOpen) closeAmbient();
+      if (osintOpen) closeOsintBoard();
+      if (wallpaperOpen) closeWallpaperEngine();
       const audio = document.getElementById("radio-audio");
       if (activeRadioUrl && audio && !audio.paused) {
         toggleRadio(activeRadioUrl, "", null);
@@ -1546,9 +1868,13 @@ html, body {
     } else if (d.cmd === "tab" && d.tab && document.getElementById("tab-" + d.tab)) {
       if (playerOpen) closeFullscreenPlayer();
       if (ambientOpen) closeAmbient();
+      if (osintOpen) closeOsintBoard();
+      if (wallpaperOpen) closeWallpaperEngine();
       switchTab(d.tab, true);
     } else if (d.cmd === "republika") {
       if (ambientOpen) closeAmbient();
+      if (osintOpen) closeOsintBoard();
+      if (wallpaperOpen) closeWallpaperEngine();
       openFullscreenEmbed("https://www.youtube.com/embed/live_stream?channel=UCc282c_TN8xIba_Z6GaDnQw&autoplay=1&rel=0", "TV Republika — LIVE");
     } else if (d.cmd === "radio" && d.stream) {
       toggleRadio(d.stream, d.name || "Webradio", null);
@@ -1556,6 +1882,17 @@ html, body {
       applyNight(!nightMode);
     } else if (d.cmd === "ambient") {
       if (ambientOpen) closeAmbient(); else openAmbient();
+    } else if (d.cmd === "osint") {
+      if (osintOpen) closeOsintBoard(); else openOsintBoard();
+    } else if (d.cmd === "slideshow") {
+      openWallpaperEngine("photos", 0);
+    } else if (d.cmd === "wallpaper") {
+      openWallpaperEngine(d.query || "aurora", 0);
+    } else if (d.cmd === "wallpaper-refresh") {
+      loadPcMediaList(pcMediaMode);
+      if (wallpaperOpen && (WP_SCENES[wpSceneIdx] === "photos" || WP_SCENES[wpSceneIdx] === "video")) {
+        setWallpaperScene(WP_SCENES[wpSceneIdx], 0);
+      }
     } else if (d.cmd === "silent-update") {
       checkSilentUpdate(true);
     }
@@ -1693,12 +2030,88 @@ html, body {
           .catch(function () {});
       });
 
+    loadPcMediaList(pcMediaMode);
+  }
+
+  function switchPcMediaMode(mode) {
+    pcMediaMode = mode || "videos";
+    ["videos", "photos", "music"].forEach(function (m) {
+      const btn = document.getElementById("mm-" + m);
+      if (btn) btn.classList.toggle("active", m === pcMediaMode);
+    });
+    loadPcMediaList(pcMediaMode);
+  }
+
+  function loadPcMediaList(mode) {
     const vidEl = document.getElementById("video-list");
+    if (!vidEl) return;
+    if (mode === "photos") {
+      fetch(HOST_BASE + "/api/photos", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          cachedPcPhotos = d.photos || [];
+          if (!cachedPcPhotos.length) {
+            vidEl.innerHTML = '<div class="news-item"><div class="news-title">Keine Bilder in C:\\Users\\lokik\\Pictures gefunden.</div></div>';
+            return;
+          }
+          vidEl.innerHTML = "";
+          const startBtn = document.createElement("button");
+          startBtn.className = "video-item focusable";
+          startBtn.dataset.row = "2";
+          startBtn.dataset.col = "0";
+          startBtn.dataset.action = "open-wallpaper";
+          startBtn.dataset.scene = "photos";
+          startBtn.innerHTML = '<span>🖼 4K Ken-Burns Diashow starten (' + cachedPcPhotos.length + ' Bilder)</span><span class="mono" style="color:#00D6EF">WALLPAPER</span>';
+          vidEl.appendChild(startBtn);
+          cachedPcPhotos.slice(0, 4).forEach(function (p, idx) {
+            const btn = document.createElement("button");
+            btn.className = "video-item focusable";
+            btn.dataset.row = String(3 + idx);
+            btn.dataset.col = "0";
+            btn.dataset.action = "open-wallpaper-photo";
+            btn.dataset.idx = String(idx);
+            btn.innerHTML = '<span>🖼 ' + p.name + '</span><span class="mono" style="color:#9EA3AD">' + p.folder + "</span>";
+            vidEl.appendChild(btn);
+          });
+        })
+        .catch(function () {
+          vidEl.innerHTML = '<div class="news-item"><div class="news-title">PC-Hub offline.</div></div>';
+        });
+      return;
+    }
+    if (mode === "music") {
+      fetch(HOST_BASE + "/api/music", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          const tracks = d.tracks || [];
+          if (!tracks.length) {
+            vidEl.innerHTML = '<div class="news-item"><div class="news-title">Keine Musik in C:\\Users\\lokik\\Music gefunden.</div></div>';
+            return;
+          }
+          vidEl.innerHTML = "";
+          tracks.slice(0, 5).forEach(function (tr, idx) {
+            const btn = document.createElement("button");
+            btn.className = "video-item focusable";
+            btn.dataset.row = String(2 + idx);
+            btn.dataset.col = "0";
+            btn.dataset.action = "toggle-radio";
+            btn.dataset.stream = tr.streamUrl;
+            btn.dataset.name = tr.name;
+            btn.innerHTML = '<span>🎵 ' + tr.name + '</span><span class="mono" style="color:#9EA3AD">' + tr.sizeMB + " MB</span>";
+            vidEl.appendChild(btn);
+          });
+        })
+        .catch(function () {
+          vidEl.innerHTML = '<div class="news-item"><div class="news-title">PC-Hub offline.</div></div>';
+        });
+      return;
+    }
+
     fetch(HOST_BASE + "/api/videos", { cache: "no-store" })
       .then(function (r) { return r.json(); })
       .then(function (d) {
         const vids = d.videos || [];
-        if (!vidEl) return;
+        cachedPcVideos = vids;
         if (!vids.length) {
           vidEl.innerHTML = '<div class="news-item"><div class="news-title">' + t("vid_empty") + "</div></div>";
           return;
@@ -1717,7 +2130,7 @@ html, body {
         });
       })
       .catch(function () {
-        if (vidEl) vidEl.innerHTML = '<div class="news-item"><div class="news-title">' + t("vid_empty") + "</div></div>";
+        vidEl.innerHTML = '<div class="news-item"><div class="news-title">' + t("vid_empty") + "</div></div>";
       });
   }
 
@@ -1807,6 +2220,381 @@ html, body {
     setFocus(previousFocus || document.querySelector('.nav-tab[data-tab="' + activeTab + '"]'));
   }
 
+  /* ===== 4K OSINT LIVE-BOARD & AI STATUS WIDGETS ===== */
+  function drawOsintRadar(flights, quakes) {
+    const canvas = document.getElementById("osint-radar");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const maxR = Math.min(w, h) * 0.44;
+
+    ctx.fillStyle = "#050609";
+    ctx.fillRect(0, 0, w, h);
+
+    // Radar range rings
+    ctx.strokeStyle = "rgba(0, 214, 239, 0.2)";
+    ctx.lineWidth = 1;
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR * f, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    ctx.beginPath();
+    ctx.moveTo(cx - maxR, cy); ctx.lineTo(cx + maxR, cy);
+    ctx.moveTo(cx, cy - maxR); ctx.lineTo(cx, cy + maxR);
+    ctx.stroke();
+
+    // Berlin center marker (52.52 N, 13.405 E)
+    ctx.fillStyle = "#00D6EF";
+    ctx.beginPath();
+    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.font = "600 13px Consolas, monospace";
+    ctx.fillText("BERLIN (52.52°N 13.40°E)", cx + 10, cy - 8);
+
+    // Plot flights inside Berlin box (lat 51.8..53.2, lon 12.4..14.4)
+    (flights || []).forEach(function (fl) {
+      if (typeof fl.lat !== "number" || typeof fl.lon !== "number") return;
+      const nx = (fl.lon - 13.4) / 1.0;
+      const ny = -(fl.lat - 52.5) / 0.7;
+      const x = cx + nx * maxR;
+      const y = cy + ny * maxR;
+      if (x < 16 || x > w - 16 || y < 16 || y > h - 16) return;
+      ctx.fillStyle = "#4ADE80";
+      ctx.beginPath();
+      ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(74, 222, 128, 0.45)";
+      ctx.beginPath();
+      ctx.arc(x, y, 9, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = "#F5F7FA";
+      ctx.font = "600 12px Consolas, monospace";
+      ctx.fillText((fl.callsign || "FLT") + (fl.altM ? " " + Math.round(fl.altM / 100) * 100 + "m" : ""), x + 10, y + 4);
+    });
+
+    // Footer legend
+    ctx.fillStyle = "#9EA3AD";
+    ctx.font = "12px Consolas, monospace";
+    ctx.fillText("LIVE FLIGHTS: " + (flights ? flights.length : 0) + "  |  GLOBAL QUAKES M2.5+: " + (quakes ? quakes.length : 0), 18, h - 16);
+  }
+
+  function loadOsintBoard() {
+    fetch(HOST_BASE + "/api/osint/board", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        const meta = document.getElementById("osint-meta");
+        if (meta) meta.textContent = "Update " + (d.updatedAt || "--");
+
+        const kf = document.getElementById("osint-kpi-flights");
+        const kfs = document.getElementById("osint-kpi-flights-src");
+        if (kf) kf.textContent = String(d.flightsCount || 0);
+        if (kfs) kfs.innerHTML = '<span class="dot ok"></span>' + (d.flightsSource || "Berlin");
+
+        const kq = document.getElementById("osint-kpi-quakes");
+        const kqs = document.getElementById("osint-kpi-quakes-src");
+        if (kq) kq.textContent = String(d.quakesCount || 0);
+        if (kqs) kqs.innerHTML = '<span class="dot warn"></span>' + (d.quakesSource || "Global");
+
+        const ki = document.getElementById("osint-kpi-iss");
+        const kis = document.getElementById("osint-kpi-iss-sub");
+        if (d.iss) {
+          if (ki) ki.textContent = d.iss.lat + "°, " + d.iss.lon + "°";
+          if (kis) kis.innerHTML = '<span class="dot ok"></span>' + d.iss.altKm + " km · " + d.iss.velKmh + " km/h";
+        } else if (ki) {
+          ki.textContent = "Sat: " + (d.satellitesTotal || 0);
+        }
+
+        const kp = document.getElementById("osint-kpi-panel");
+        const kps = document.getElementById("osint-kpi-panel-sub");
+        if (kp) kp.textContent = d.panelOnline ? ("v" + d.panelVersion) : "OFFLINE";
+        if (kps) kps.innerHTML = '<span class="dot ' + (d.panelOnline ? "ok" : "err") + '"></span>Uptime ' + Math.round((d.panelUptimeSec || 0) / 60) + " min";
+
+        const aiBox = document.getElementById("osint-ai-widgets");
+        if (aiBox && Array.isArray(d.aiWidgets)) {
+          aiBox.innerHTML = "";
+          d.aiWidgets.forEach(function (w) {
+            const card = document.createElement("div");
+            card.className = "ai-widget";
+            const bClass = w.state === "online" ? "ok" : (w.state === "2fa" ? "lock" : "err");
+            card.innerHTML =
+              '<div class="ai-widget-head"><span>' + w.label + '</span><span class="api-badge ' + bClass + '">' + w.badge + "</span></div>" +
+              '<div class="ai-widget-sub">' + w.path + " · " + w.detail + "</div>";
+            aiBox.appendChild(card);
+          });
+        }
+
+        const feed = document.getElementById("osint-feed");
+        if (feed) {
+          feed.innerHTML = "";
+          (d.flights || []).slice(0, 4).forEach(function (fl) {
+            const row = document.createElement("div");
+            row.className = "api-row";
+            row.innerHTML = "<span>✈ " + (fl.callsign || "FLIGHT") + " (" + (fl.country || "EU") + ')</span><span class="api-badge ok">' + (fl.altM || 0) + "m · " + (fl.velKmh || 0) + " km/h</span>";
+            feed.appendChild(row);
+          });
+          (d.earthquakes || []).slice(0, 4).forEach(function (q) {
+            const row = document.createElement("div");
+            row.className = "api-row";
+            row.innerHTML = "<span>🌋 M" + q.mag + " · " + String(q.place || "").slice(0, 34) + '</span><span class="api-badge lock">' + (q.time || "") + "</span>";
+            feed.appendChild(row);
+          });
+          if (!feed.children.length) {
+            feed.innerHTML = '<div class="api-row"><span>Keine Live-Einträge empfangen</span><span class="api-badge lock">IDLE</span></div>';
+          }
+        }
+
+        drawOsintRadar(d.flights || [], d.earthquakes || []);
+      })
+      .catch(function () {});
+  }
+
+  function openOsintBoard() {
+    previousFocus = currentFocus;
+    osintOpen = true;
+    document.getElementById("osint-overlay").hidden = false;
+    loadOsintBoard();
+    if (osintTimer) clearInterval(osintTimer);
+    osintTimer = setInterval(loadOsintBoard, 30000);
+  }
+
+  function closeOsintBoard() {
+    osintOpen = false;
+    if (osintTimer) { clearInterval(osintTimer); osintTimer = null; }
+    document.getElementById("osint-overlay").hidden = true;
+    setFocus(previousFocus || document.querySelector('.nav-tab[data-tab="' + activeTab + '"]'));
+  }
+
+  /* ===== AVOS WALLPAPER ENGINE (ANIMATED SCENES + 4K PC PHOTOS + VIDEO LOOP) ===== */
+  function stopWallpaperMedia() {
+    if (wpRaf) { cancelAnimationFrame(wpRaf); wpRaf = null; }
+    if (wpPhotoTimer) { clearInterval(wpPhotoTimer); wpPhotoTimer = null; }
+    const vid = document.getElementById("wp-video");
+    if (vid) { vid.pause(); vid.src = ""; vid.hidden = true; }
+    const pa = document.getElementById("wp-photo-a");
+    const pb = document.getElementById("wp-photo-b");
+    if (pa) { pa.classList.remove("visible"); pa.style.backgroundImage = ""; }
+    if (pb) { pb.classList.remove("visible"); pb.style.backgroundImage = ""; }
+  }
+
+  function showNextWallpaperPhoto() {
+    if (!cachedPcPhotos.length) return;
+    const item = cachedPcPhotos[wpPhotoIdx % cachedPcPhotos.length];
+    wpPhotoIdx = (wpPhotoIdx + 1) % cachedPcPhotos.length;
+    const pa = document.getElementById("wp-photo-a");
+    const pb = document.getElementById("wp-photo-b");
+    const showEl = wpPhotoToggle ? pb : pa;
+    const hideEl = wpPhotoToggle ? pa : pb;
+    wpPhotoToggle = !wpPhotoToggle;
+    if (showEl) {
+      showEl.classList.remove("visible");
+      showEl.style.backgroundImage = 'url("' + item.url + '")';
+      void showEl.offsetWidth;
+      showEl.classList.add("visible");
+    }
+    if (hideEl) hideEl.classList.remove("visible");
+    const sc = document.getElementById("wp-hud-scene");
+    if (sc) sc.textContent = "4K FOTO-WALLPAPER (" + wpPhotoIdx + "/" + cachedPcPhotos.length + ") · " + item.name;
+  }
+
+  function startWallpaperVideo(startIdx) {
+    const vid = document.getElementById("wp-video");
+    const sc = document.getElementById("wp-hud-scene");
+    fetch(HOST_BASE + "/api/videos", { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        cachedPcVideos = d.videos || [];
+        if (!cachedPcVideos.length) {
+          if (sc) sc.textContent = "VIDEO-WALLPAPER · Kein Video im Ordner gefunden (◄/► Szene wechseln)";
+          return;
+        }
+        wpVideoIdx = (startIdx || 0) % cachedPcVideos.length;
+        const item = cachedPcVideos[wpVideoIdx];
+        if (vid) {
+          vid.hidden = false;
+          vid.muted = true;
+          vid.loop = true;
+          vid.src = item.streamUrl;
+          vid.play().catch(function () {});
+        }
+        if (sc) sc.textContent = "VIDEO-WALLPAPER (" + (wpVideoIdx + 1) + "/" + cachedPcVideos.length + ") · " + item.name;
+      })
+      .catch(function () {});
+  }
+
+  function initWpParticles(w, h) {
+    wpMatrixDrops = [];
+    const cols = Math.floor(w / 22);
+    for (let i = 0; i < cols; i++) wpMatrixDrops.push(Math.random() * (h / 22));
+    wpStars = [];
+    for (let s = 0; s < 160; s++) {
+      wpStars.push({ x: (Math.random() - 0.5) * w, y: (Math.random() - 0.5) * h, z: Math.random() * w + 1 });
+    }
+  }
+
+  function wpRenderFrame() {
+    if (!wallpaperOpen) return;
+    wpRaf = requestAnimationFrame(wpRenderFrame);
+    if (wpPaused) return;
+    const canvas = document.getElementById("wp-canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+    const scene = WP_SCENES[wpSceneIdx];
+    wpTick += 0.016;
+
+    if (scene === "aurora") {
+      ctx.fillStyle = "#050508";
+      ctx.fillRect(0, 0, w, h);
+      const colors = ["rgba(0,214,239,0.22)", "rgba(21,157,255,0.20)", "rgba(130,127,242,0.19)", "rgba(189,64,233,0.16)"];
+      for (let b = 0; b < 4; b++) {
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        for (let x = 0; x <= w; x += 28) {
+          const y = h * (0.34 + b * 0.1) + Math.sin(x * 0.004 + wpTick * (0.9 + b * 0.25) + b * 1.6) * 75 + Math.cos(x * 0.008 - wpTick * 0.6) * 35;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = colors[b];
+        ctx.fill();
+      }
+      ctx.fillStyle = "rgba(245,247,250,0.45)";
+      for (let p = 0; p < 36; p++) {
+        const px = ((p * 97 + wpTick * 18) % w);
+        const py = ((p * 53 + Math.sin(wpTick + p) * 28 + h) % h);
+        ctx.fillRect(px, py, 2.2, 2.2);
+      }
+    } else if (scene === "matrix") {
+      ctx.fillStyle = "rgba(5, 5, 8, 0.11)";
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#00D6EF";
+      ctx.font = "600 18px Consolas, monospace";
+      const chars = "AVOS0179XZ#<>+";
+      for (let i = 0; i < wpMatrixDrops.length; i++) {
+        const ch = chars.charAt(Math.floor(Math.random() * chars.length));
+        ctx.fillStyle = (i % 5 === 0) ? "#BD40E9" : "#00D6EF";
+        ctx.fillText(ch, i * 22, wpMatrixDrops[i] * 22);
+        if (wpMatrixDrops[i] * 22 > h && Math.random() > 0.96) wpMatrixDrops[i] = 0;
+        wpMatrixDrops[i] += 0.65;
+      }
+    } else if (scene === "starfield") {
+      ctx.fillStyle = "rgba(4, 5, 10, 0.32)";
+      ctx.fillRect(0, 0, w, h);
+      const cx = w / 2;
+      const cy = h / 2;
+      for (let s = 0; s < wpStars.length; s++) {
+        const st = wpStars[s];
+        st.z -= 6.5;
+        if (st.z <= 1) {
+          st.x = (Math.random() - 0.5) * w;
+          st.y = (Math.random() - 0.5) * h;
+          st.z = w;
+        }
+        const sx = cx + (st.x / st.z) * w * 0.5;
+        const sy = cy + (st.y / st.z) * h * 0.5;
+        const r = Math.max(0.8, (1 - st.z / w) * 3.8);
+        ctx.fillStyle = (s % 4 === 0) ? "#00D6EF" : "#F5F7FA";
+        ctx.beginPath();
+        ctx.arc(sx, sy, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    } else if (scene === "synthwave") {
+      ctx.fillStyle = "#070512";
+      ctx.fillRect(0, 0, w, h);
+      const horizon = h * 0.54;
+      const grad = ctx.createRadialGradient(w / 2, horizon - 30, 15, w / 2, horizon - 30, 175);
+      grad.addColorStop(0, "#00D6EF");
+      grad.addColorStop(0.5, "#827FF2");
+      grad.addColorStop(1, "rgba(189,64,233,0)");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(w / 2, horizon - 20, 175, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#050508";
+      ctx.fillRect(0, horizon, w, h - horizon);
+      ctx.strokeStyle = "rgba(0, 214, 239, 0.45)";
+      ctx.lineWidth = 1.5;
+      for (let gx = -12; gx <= 12; gx++) {
+        ctx.beginPath();
+        ctx.moveTo(w / 2 + gx * 36, horizon);
+        ctx.lineTo(w / 2 + gx * 220, h);
+        ctx.stroke();
+      }
+      for (let gy = 0; gy < 12; gy++) {
+        const prog = ((gy + (wpTick * 2.4) % 1) / 12);
+        const y = horizon + prog * prog * (h - horizon);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function setWallpaperScene(sceneName, photoStartIdx) {
+    const idx = WP_SCENES.indexOf(sceneName);
+    wpSceneIdx = idx !== -1 ? idx : 0;
+    const activeScene = WP_SCENES[wpSceneIdx];
+    stopWallpaperMedia();
+    wpPaused = false;
+
+    const canvas = document.getElementById("wp-canvas");
+    const sc = document.getElementById("wp-hud-scene");
+    if (sc) sc.textContent = "AVOS WALLPAPER ENGINE · " + (WP_LABELS[activeScene] || activeScene.toUpperCase());
+
+    if (activeScene === "photos") {
+      if (canvas) canvas.hidden = true;
+      fetch(HOST_BASE + "/api/photos", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          cachedPcPhotos = d.photos || [];
+          const intervalMs = Math.max(4000, (d.intervalSec || 10) * 1000);
+          if (!cachedPcPhotos.length) {
+            if (sc) sc.textContent = "Keine Bilder im Ordner (" + (d.userDir || "Pictures") + ") — ◄/► Szene wechseln";
+            return;
+          }
+          wpPhotoIdx = (photoStartIdx || 0) % cachedPcPhotos.length;
+          showNextWallpaperPhoto();
+          wpPhotoTimer = setInterval(function () { if (!wpPaused) showNextWallpaperPhoto(); }, intervalMs);
+        })
+        .catch(function () {
+          if (sc) sc.textContent = "PC-Hub offline — ◄/► animierte Szene wählen";
+        });
+    } else if (activeScene === "video") {
+      if (canvas) canvas.hidden = true;
+      startWallpaperVideo(0);
+    } else {
+      if (canvas) {
+        canvas.hidden = false;
+        initWpParticles(canvas.width, canvas.height);
+      }
+      wpRenderFrame();
+    }
+  }
+
+  function openWallpaperEngine(sceneName, photoStartIdx) {
+    previousFocus = currentFocus;
+    if (ambientOpen) closeAmbient();
+    if (osintOpen) closeOsintBoard();
+    wallpaperOpen = true;
+    updateClock();
+    document.getElementById("wp-hud").hidden = !wpHudVisible;
+    document.getElementById("wallpaper-overlay").hidden = false;
+    setWallpaperScene(sceneName || "aurora", photoStartIdx || 0);
+  }
+
+  function closeWallpaperEngine() {
+    wallpaperOpen = false;
+    stopWallpaperMedia();
+    document.getElementById("wallpaper-overlay").hidden = true;
+    setFocus(previousFocus || document.querySelector('.nav-tab[data-tab="' + activeTab + '"]'));
+  }
+
   function openModal(title, body, isSearch) {
     previousFocus = currentFocus;
     modalOpen = true;
@@ -1843,7 +2631,7 @@ html, body {
   }
 
   function isMediaBusy() {
-    if (playerOpen) return true;
+    if (playerOpen || osintOpen || wallpaperOpen) return true;
     const audio = document.getElementById("radio-audio");
     if (activeRadioUrl && audio && !audio.paused) return true;
     return false;
@@ -2042,6 +2830,10 @@ html, body {
     else if (action === "play-video") openFullscreenVideo(el.dataset.url, el.dataset.title);
     else if (action === "toggle-radio") toggleRadio(el.dataset.stream, el.dataset.name, el);
     else if (action === "open-ambient") openAmbient();
+    else if (action === "open-osint") openOsintBoard();
+    else if (action === "open-wallpaper") openWallpaperEngine(el.dataset.scene || "aurora", 0);
+    else if (action === "open-wallpaper-photo") openWallpaperEngine("photos", parseInt(el.dataset.idx || "0", 10));
+    else if (action === "pc-media-mode") switchPcMediaMode(el.dataset.mode || "videos");
     else if (action === "open-yt-search") openModal(t("search_title"), t("search_body"), true);
     else if (action === "run-yt-search") {
       const q = document.getElementById("search-input").value.trim();
@@ -2092,6 +2884,29 @@ html, body {
   document.addEventListener("keydown", function (e) {
     lastUserActivity = Date.now();
     const code = e.keyCode || e.which;
+    if (wallpaperOpen) {
+      e.preventDefault();
+      if (code === 10009 || code === 27 || code === 8 || e.key === "Escape") { closeWallpaperEngine(); return; }
+      if (code === 39 || e.key === "ArrowRight") { setWallpaperScene(WP_SCENES[(wpSceneIdx + 1) % WP_SCENES.length], 0); return; }
+      if (code === 37 || e.key === "ArrowLeft") { setWallpaperScene(WP_SCENES[(wpSceneIdx - 1 + WP_SCENES.length) % WP_SCENES.length], 0); return; }
+      if (code === 38 || code === 40 || e.key === "ArrowUp" || e.key === "ArrowDown") {
+        wpHudVisible = !wpHudVisible;
+        document.getElementById("wp-hud").hidden = !wpHudVisible;
+        return;
+      }
+      if (code === 13 || e.key === "Enter") {
+        if (WP_SCENES[wpSceneIdx] === "photos") showNextWallpaperPhoto();
+        else if (WP_SCENES[wpSceneIdx] === "video") startWallpaperVideo(wpVideoIdx + 1);
+        else wpPaused = !wpPaused;
+      }
+      return;
+    }
+    if (osintOpen) {
+      e.preventDefault();
+      if (code === 10009 || code === 27 || code === 8 || e.key === "Escape") { closeOsintBoard(); return; }
+      if (code === 13 || e.key === "Enter") { loadOsintBoard(); return; }
+      return;
+    }
     if (ambientOpen) { e.preventDefault(); closeAmbient(); return; }
     if (playerOpen) {
       if (code === 10009 || code === 27 || code === 8 || e.key === "Escape") {
@@ -2133,6 +2948,8 @@ html, body {
 
   document.addEventListener("click", function (e) {
     lastUserActivity = Date.now();
+    if (wallpaperOpen) { closeWallpaperEngine(); return; }
+    if (osintOpen) { closeOsintBoard(); return; }
     if (ambientOpen) { closeAmbient(); return; }
     const target = e.target.closest(".focusable");
     if (target) { setFocus(target); triggerElement(target); }
