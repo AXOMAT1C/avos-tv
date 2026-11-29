@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
-  <title>AVOS TV — 4K UHD Schaltzentrale v1.6.0</title>
+  <title>AVOS TV — 4K UHD Schaltzentrale v1.7.0</title>
   <style>
 @font-face {
   font-family: "AVOS Sans";
@@ -809,7 +809,7 @@ html, body {
             </g>
           </g>
         </svg>
-        <span id="version-pill" class="badge-pill">TV v1.6.0</span>
+        <span id="version-pill" class="badge-pill">TV v1.7.0</span>
       </div>
 
       <nav class="avos-nav" role="tablist" aria-label="Navigation">
@@ -1102,7 +1102,7 @@ html, body {
           <div class="detail-card">
             <h3 data-i18n="sys_info">Gerät, Update &amp; Steuerung</h3>
             <dl class="kv-list">
-              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.6.0</dd></div>
+              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.7.0</dd></div>
               <div><dt data-i18n="sys_model">TV-Modell</dt><dd class="mono" id="sys-model">GU50TU6979UXZG (Tizen 5.5)</dd></div>
               <div><dt data-i18n="sys_res">Auflösung</dt><dd class="mono" id="sys-res">--</dd></div>
               <div><dt>TV / Host IP</dt><dd class="mono">192.168.178.26 / .20</dd></div>
@@ -1163,7 +1163,7 @@ html, body {
 (function () {
   "use strict";
 
-  const APP_VERSION = "1.6.0";
+  const APP_VERSION = "1.7.0";
   const HOST_BASE = "http://192.168.178.20:8095";
   const LANG_ORDER = ["de", "pl", "en"];
   const CITIES = {
@@ -1475,8 +1475,11 @@ html, body {
       });
   }
 
-  function launchTizenTube() {
+  function launchTizenTube(videoId) {
     const st = document.getElementById("yt-status");
+    const vid = videoId ? String(videoId).trim() : "";
+    const fallbackUrl = vid ? ("https://www.youtube.com/tv#/watch?v=" + encodeURIComponent(vid)) : "https://www.youtube.com/tv";
+    if (st) st.textContent = vid ? "Starte Video nativ in TizenTube (YouTube-Konto)…" : "Starte TizenTube (natives YouTube-Konto)…";
     try {
       const ws = new WebSocket("ws://127.0.0.1:8081");
       let handled = false;
@@ -1492,30 +1495,104 @@ html, body {
             });
             if (tt) {
               handled = true;
-              ws.send(JSON.stringify({ type: 2, payload: tt })); // Events.LaunchModule
-              if (tt.appPath) window.location.href = tt.appPath;
+              const launchPayload = Object.assign({}, tt);
+              if (vid) {
+                const base = (tt.appPath || "https://www.youtube.com/tv").split("#")[0];
+                launchPayload.appPath = base + "#/watch?v=" + encodeURIComponent(vid);
+              }
+              ws.send(JSON.stringify({ type: 2, payload: launchPayload })); // Events.LaunchModule
               ws.close();
+              window.location.href = launchPayload.appPath || fallbackUrl;
             } else {
               handled = true;
               ws.close();
-              window.location.href = "https://www.youtube.com/tv";
+              window.location.href = fallbackUrl;
             }
           }
         } catch (_) {}
       };
       ws.onerror = function () {
-        if (!handled) window.location.href = "https://www.youtube.com/tv";
+        if (!handled) window.location.href = fallbackUrl;
       };
       setTimeout(function () {
         if (!handled) {
           try { ws.close(); } catch (_) {}
-          if (st) st.textContent = "Öffne YouTube TV…";
-          window.location.href = "https://www.youtube.com/tv";
+          window.location.href = fallbackUrl;
         }
       }, 2200);
     } catch (_) {
-      window.location.href = "https://www.youtube.com/tv";
+      window.location.href = fallbackUrl;
     }
+  }
+
+  function handlePcRemoteCommand(d) {
+    if (!d || !d.cmd) return;
+    lastUserActivity = Date.now();
+    if (d.cmd === "play-tizentube") {
+      launchTizenTube(d.videoId || "");
+    } else if (d.cmd === "tizentube-home") {
+      launchTizenTube("");
+    } else if (d.cmd === "play-youtube" && d.embedUrl) {
+      if (ambientOpen) closeAmbient();
+      if (modalOpen) closeModal();
+      openFullscreenEmbed(d.embedUrl, d.title || "YouTube (PC Remote)");
+    } else if (d.cmd === "stop") {
+      if (playerOpen) closeFullscreenPlayer();
+      if (ambientOpen) closeAmbient();
+      const audio = document.getElementById("radio-audio");
+      if (activeRadioUrl && audio && !audio.paused) {
+        toggleRadio(activeRadioUrl, "", null);
+      }
+    } else if (d.cmd === "tab" && d.tab && document.getElementById("tab-" + d.tab)) {
+      if (playerOpen) closeFullscreenPlayer();
+      if (ambientOpen) closeAmbient();
+      switchTab(d.tab, true);
+    } else if (d.cmd === "republika") {
+      if (ambientOpen) closeAmbient();
+      openFullscreenEmbed("https://www.youtube.com/embed/live_stream?channel=UCc282c_TN8xIba_Z6GaDnQw&autoplay=1&rel=0", "TV Republika — LIVE");
+    } else if (d.cmd === "radio" && d.stream) {
+      toggleRadio(d.stream, d.name || "Webradio", null);
+    } else if (d.cmd === "night") {
+      applyNight(!nightMode);
+    } else if (d.cmd === "ambient") {
+      if (ambientOpen) closeAmbient(); else openAmbient();
+    } else if (d.cmd === "silent-update") {
+      checkSilentUpdate(true);
+    }
+  }
+
+  function connectAvosSse() {
+    if (sseConn || !window.EventSource) return;
+    const sseBadge = document.getElementById("ws-sse-badge");
+    try {
+      sseConn = new EventSource(HOST_BASE + "/api/events");
+      sseConn.onopen = function () {
+        if (sseBadge) { sseBadge.className = "api-badge ok"; sseBadge.textContent = "STREAMING"; }
+      };
+      sseConn.addEventListener("remote", function (ev) {
+        try { handlePcRemoteCommand(JSON.parse(ev.data)); } catch (_) {}
+      });
+      sseConn.onmessage = function (ev) {
+        const consEl = document.getElementById("api-console");
+        try {
+          const d = JSON.parse(ev.data);
+          if (consEl && !consEl.dataset.pinned) {
+            consEl.dataset.hasLive = "1";
+            consEl.textContent =
+              "[SSE LIVE " + d.time + " · PC-Remote aktiv]\n" +
+              "AVOS Panel (:8333): " + (d.panelOnline ? "ONLINE" : "OFFLINE") + "\n" +
+              "Host: " + d.host + " (" + d.cpuCores + " Cores) · TVs: " + (d.connectedTvs || 1) + "\n" +
+              "RAM: " + d.memUsedGB + " / " + d.memTotalGB + " GB (" + d.memPct + "%) · Uptime: " + d.uptimeHours + "h";
+          }
+        } catch (_) {}
+      };
+      sseConn.onerror = function () {
+        if (sseBadge) { sseBadge.className = "api-badge err"; sseBadge.textContent = "RECONNECT"; }
+        try { sseConn.close(); } catch (_) {}
+        sseConn = null;
+        setTimeout(connectAvosSse, 8000);
+      };
+    } catch (_) {}
   }
 
   function loadAvosApis() {
@@ -1565,33 +1642,8 @@ html, body {
       };
     } catch (_) {}
 
-    // Live SSE Stream from AVOS Hub
-    const sseBadge = document.getElementById("ws-sse-badge");
-    if (!sseConn && window.EventSource) {
-      try {
-        sseConn = new EventSource(HOST_BASE + "/api/events");
-        sseConn.onopen = function () {
-          if (sseBadge) { sseBadge.className = "api-badge ok"; sseBadge.textContent = "STREAMING"; }
-        };
-        sseConn.onmessage = function (ev) {
-          const consEl = document.getElementById("api-console");
-          try {
-            const d = JSON.parse(ev.data);
-            if (consEl && !consEl.dataset.pinned) {
-              consEl.dataset.hasLive = "1";
-              consEl.textContent =
-                "[SSE LIVE " + d.time + "]\n" +
-                "AVOS Panel (:8333): " + (d.panelOnline ? "ONLINE" : "OFFLINE") + "\n" +
-                "Host: " + d.host + " (" + d.cpuCores + " Cores)\n" +
-                "RAM: " + d.memUsedGB + " / " + d.memTotalGB + " GB (" + d.memPct + "%) · Uptime: " + d.uptimeHours + "h";
-            }
-          } catch (_) {}
-        };
-        sseConn.onerror = function () {
-          if (sseBadge) { sseBadge.className = "api-badge err"; sseBadge.textContent = "OFFLINE"; }
-        };
-      } catch (_) {}
-    }
+    // Live SSE Stream & PC-to-TV Remote Channel
+    connectAvosSse();
   }
 
   function inspectApi(apiPath) {
@@ -2100,6 +2152,7 @@ html, body {
   } catch (_) {}
   loadWeather();
   loadHostAndMedia();
+  connectAvosSse();
   setInterval(loadWeather, 15 * 60 * 1000);
   setInterval(loadHostAndMedia, 30 * 1000);
   // Silent Update Engine: background pre-staging every 5 min, zero-disruption idle swap check every 5s
