@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
-  <title>AVOS TV — 4K UHD Schaltzentrale v1.5.0</title>
+  <title>AVOS TV — 4K UHD Schaltzentrale v1.6.0</title>
   <style>
 @font-face {
   font-family: "AVOS Sans";
@@ -117,6 +117,17 @@ html, body {
   margin-left: 10px;
   background: var(--avos-panel);
   white-space: nowrap;
+}
+
+.badge-pill.update-ready {
+  color: #4ADE80;
+  border-color: #225435;
+  background: #0F2016;
+}
+
+.badge-pill.update-syncing {
+  color: var(--avos-accent);
+  border-color: var(--avos-accent);
 }
 
 /* Navigation */
@@ -798,7 +809,7 @@ html, body {
             </g>
           </g>
         </svg>
-        <span class="badge-pill">TV v1.5.0</span>
+        <span id="version-pill" class="badge-pill">TV v1.6.0</span>
       </div>
 
       <nav class="avos-nav" role="tablist" aria-label="Navigation">
@@ -1091,15 +1102,17 @@ html, body {
           <div class="detail-card">
             <h3 data-i18n="sys_info">Gerät, Update &amp; Steuerung</h3>
             <dl class="kv-list">
-              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.5.0</dd></div>
+              <div><dt data-i18n="sys_ui">Oberfläche</dt><dd class="mono">AVOS TV v1.6.0</dd></div>
               <div><dt data-i18n="sys_model">TV-Modell</dt><dd class="mono" id="sys-model">GU50TU6979UXZG (Tizen 5.5)</dd></div>
               <div><dt data-i18n="sys_res">Auflösung</dt><dd class="mono" id="sys-res">--</dd></div>
               <div><dt>TV / Host IP</dt><dd class="mono">192.168.178.26 / .20</dd></div>
               <div><dt data-i18n="sys_env">Laufzeit</dt><dd class="mono" id="sys-env">--</dd></div>
+              <div><dt data-i18n="sys_silent">Silent Update</dt><dd class="mono" id="sys-update-status">Aktiv · Keine Störung</dd></div>
             </dl>
-            <div class="action-row" style="margin-top:18px;">
-              <button class="btn-primary focusable" data-row="4" data-col="0" data-action="check-update" data-i18n="btn_update">↻ AVOS TV Update laden</button>
-              <button class="btn-secondary focusable" data-row="4" data-col="1" data-action="open-ambient" data-i18n="btn_ambient">Ambient-Modus</button>
+            <div class="action-row" style="margin-top:14px;">
+              <button id="btn-update-main" class="btn-primary focusable" data-row="4" data-col="0" data-action="check-update" data-i18n="btn_update">↻ Silent Update</button>
+              <button id="silent-auto-btn" class="btn-secondary focusable" data-row="4" data-col="1" data-action="toggle-silent-update">Auto: AN</button>
+              <button class="btn-secondary focusable" data-row="4" data-col="2" data-action="open-ambient" data-i18n="btn_ambient">Ambient</button>
             </div>
           </div>
         </div>
@@ -1150,6 +1163,7 @@ html, body {
 (function () {
   "use strict";
 
+  const APP_VERSION = "1.6.0";
   const HOST_BASE = "http://192.168.178.20:8095";
   const LANG_ORDER = ["de", "pl", "en"];
   const CITIES = {
@@ -1195,14 +1209,16 @@ html, body {
       btn_api_refresh: "↻ APIs prüfen", ws_head: "Live WebSockets & Echtzeit-Streams (SSE)",
       sec_system: "System, Sprache, Design, Wetter-Stadt & Update",
       sys_lang_title: "Sprache / Język / Language", sys_theme_title: "AVOS Design & Nachtmodus", sys_city_title: "Wetter-Standort",
-      btn_night: "☾ Nachtmodus", sys_info: "Gerät, Update & Steuerung", sys_ui: "Oberfläche", sys_model: "TV-Modell", sys_res: "Auflösung", sys_env: "Laufzeit",
-      btn_update: "↻ AVOS TV Update laden", btn_ambient: "Ambient-Modus", btn_search_go: "In AVOS suchen",
+      btn_night: "☾ Nachtmodus", sys_info: "Gerät, Update & Steuerung", sys_ui: "Oberfläche", sys_model: "TV-Modell", sys_res: "Auflösung", sys_env: "Laufzeit", sys_silent: "Silent Update",
+      btn_update: "↻ Silent Update", btn_ambient: "Ambient", btn_search_go: "In AVOS suchen",
       footer_brand: "AVOS V3.2 Minimal Dark · Verbunden denken. Kontrolliert handeln.",
       footer_hint: "Rot: TV Republika · Grün: Polskie Kino · Gelb: YouTube · Blau: Nachtmodus",
       modal_close: "Schließen (Zurück)", player_exit_hint: "Zurück = Beenden", ambient_hint: "Beliebige Taste zum Beenden",
       search_title: "YouTube in AVOS suchen", search_body: "Suchbegriff eingeben – Ergebnisse erscheinen direkt als Kacheln in AVOS:",
-      upd_title: "AVOS TV Update", upd_checking: "Prüfe GitHub (AXOMAT1C/avos-tv) & neueste Commit-SHA…",
-      upd_reloading: "Neueste Version gefunden ({ver}). Lade Oberfläche neu…", upd_failed: "Lade aktuelle Oberfläche neu…",
+      silent_on: "Auto: AN", silent_off: "Auto: AUS", silent_active: "Aktiv · Keine Störung", silent_disabled: "Pausiert (Manuell)",
+      silent_checking: "Prüfe still im Hintergrund…", silent_uptodate: "Aktuell (v{ver})",
+      silent_preloading: "Lade v{ver} still vor…", silent_queued: "v{ver} bereit · Wartet auf Leerlauf",
+      silent_applying: "Wechsle nahtlos auf v{ver}…", silent_offline: "Offline · Prüfe später erneut",
       host_online: "Online", host_standalone: "Standalone (PC aus)", radio_playing: "Läuft"
     },
     pl: {
@@ -1240,14 +1256,16 @@ html, body {
       btn_api_refresh: "↻ Sprawdź API", ws_head: "WebSockets i Strumienie na żywo (SSE)",
       sec_system: "System, Język, Wygląd, Miasto Pogody i Aktualizacja",
       sys_lang_title: "Sprache / Język / Language", sys_theme_title: "Styl AVOS i Tryb Nocny", sys_city_title: "Miasto dla pogody",
-      btn_night: "☾ Tryb nocny", sys_info: "Urządzenie, Aktualizacja i Pilot", sys_ui: "Interfejs", sys_model: "Model TV", sys_res: "Rozdzielczość", sys_env: "Środowisko",
-      btn_update: "↻ Pobierz aktualizację AVOS TV", btn_ambient: "Tryb Ambient", btn_search_go: "Szukaj w AVOS",
+      btn_night: "☾ Tryb nocny", sys_info: "Urządzenie, Aktualizacja i Pilot", sys_ui: "Interfejs", sys_model: "Model TV", sys_res: "Rozdzielczość", sys_env: "Środowisko", sys_silent: "Silent Update",
+      btn_update: "↻ Silent Update", btn_ambient: "Ambient", btn_search_go: "Szukaj w AVOS",
       footer_brand: "AVOS V3.2 Minimal Dark · Połączone myślenie. Kontrolowane działanie.",
       footer_hint: "Czerw.: TV Republika · Ziel.: Kino · Żółty: YouTube · Nieb.: Noc",
       modal_close: "Zamknij (Powrót)", player_exit_hint: "Powrót = Zamknij", ambient_hint: "Naciśnij dowolny przycisk aby wyjść",
       search_title: "Szukaj YouTube w AVOS", search_body: "Wpisz hasło – wyniki pojawią się jako kafelki w AVOS:",
-      upd_title: "Aktualizacja AVOS TV", upd_checking: "Sprawdzam GitHub (AXOMAT1C/avos-tv) i najnowszy commit…",
-      upd_reloading: "Znaleziono wersję ({ver}). Przeładowuję…", upd_failed: "Odświeżam aktualny widok…",
+      silent_on: "Auto: WŁ", silent_off: "Auto: WYŁ", silent_active: "Aktywne · Bez przerw", silent_disabled: "Wstrzymane (Ręczne)",
+      silent_checking: "Sprawdzanie w tle…", silent_uptodate: "Aktualne (v{ver})",
+      silent_preloading: "Pobieranie v{ver} w tle…", silent_queued: "v{ver} gotowe · Czeka na koniec",
+      silent_applying: "Przełączam na v{ver}…", silent_offline: "Offline · Ponowię później",
       host_online: "Online", host_standalone: "Tryb lokalny (PC wyłączony)", radio_playing: "Gra"
     },
     en: {
@@ -1285,14 +1303,16 @@ html, body {
       btn_api_refresh: "↻ Check APIs", ws_head: "Live WebSockets & Real-time Streams (SSE)",
       sec_system: "System, Language, Theme, Weather City & Update",
       sys_lang_title: "Sprache / Język / Language", sys_theme_title: "AVOS Theme & Night Mode", sys_city_title: "Weather Location",
-      btn_night: "☾ Night Mode", sys_info: "Device, Update & Controls", sys_ui: "Interface", sys_model: "TV Model", sys_res: "Resolution", sys_env: "Runtime",
-      btn_update: "↻ Check & Load AVOS TV Update", btn_ambient: "Ambient Mode", btn_search_go: "Search in AVOS",
+      btn_night: "☾ Night Mode", sys_info: "Device, Update & Controls", sys_ui: "Interface", sys_model: "TV Model", sys_res: "Resolution", sys_env: "Runtime", sys_silent: "Silent Update",
+      btn_update: "↻ Silent Update", btn_ambient: "Ambient", btn_search_go: "Search in AVOS",
       footer_brand: "AVOS V3.2 Minimal Dark · Connected thinking. Controlled action.",
       footer_hint: "Red: TV Republika · Green: PL Cinema · Yellow: YouTube · Blue: Night",
       modal_close: "Close (Back)", player_exit_hint: "Back = Exit", ambient_hint: "Press any key to exit",
       search_title: "Search YouTube inside AVOS", search_body: "Enter query — results load directly as tiles inside AVOS:",
-      upd_title: "AVOS TV Update", upd_checking: "Checking GitHub (AXOMAT1C/avos-tv) & latest commit SHA…",
-      upd_reloading: "Latest version ready ({ver}). Reloading…", upd_failed: "Reloading current view…",
+      silent_on: "Auto: ON", silent_off: "Auto: OFF", silent_active: "Active · Zero Disruption", silent_disabled: "Paused (Manual)",
+      silent_checking: "Checking silently in background…", silent_uptodate: "Up to date (v{ver})",
+      silent_preloading: "Pre-staging v{ver} silently…", silent_queued: "v{ver} ready · Waiting for idle",
+      silent_applying: "Switching seamlessly to v{ver}…", silent_offline: "Offline · Will retry silently",
       host_online: "Online", host_standalone: "Standalone (PC offline)", radio_playing: "Playing"
     }
   };
@@ -1310,6 +1330,7 @@ html, body {
   if (!CITIES[currentCity]) currentCity = "Berlin";
   let currentTheme = getSaved("avos_tv_theme", "default");
   let nightMode = getSaved("avos_tv_night", "0") === "1";
+  let silentAutoUpdate = getSaved("avos_tv_silent_auto", "1") !== "0";
 
   let activeTab = "overview";
   let currentFocus = null;
@@ -1321,6 +1342,9 @@ html, body {
   let latestWeatherText = "-- °C";
   let ytLoadedOnce = false;
   let sseConn = null;
+  let stagedUpdate = null;
+  let silentCheckInFlight = false;
+  let lastUserActivity = Date.now();
 
   function t(key) {
     return (I18N[currentLang] && I18N[currentLang][key]) || I18N.de[key] || key;
@@ -1350,6 +1374,7 @@ html, body {
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.dataset.i18n);
     });
+    refreshSilentUpdateUi();
     updateClock();
   }
 
@@ -1755,35 +1780,155 @@ html, body {
     setFocus(previousFocus || document.querySelector('.nav-tab[data-tab="' + activeTab + '"]'));
   }
 
-  function runAppUpdate() {
-    openModal(t("upd_title"), t("upd_checking"), false);
+  function compareSemver(a, b) {
+    const pa = String(a || "0.0.0").split(".").map(function (n) { return parseInt(n, 10) || 0; });
+    const pb = String(b || "0.0.0").split(".").map(function (n) { return parseInt(n, 10) || 0; });
+    for (let i = 0; i < 3; i++) {
+      if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+      if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+    }
+    return 0;
+  }
+
+  function isMediaBusy() {
+    if (playerOpen) return true;
+    const audio = document.getElementById("radio-audio");
+    if (activeRadioUrl && audio && !audio.paused) return true;
+    return false;
+  }
+
+  function isUserBusy() {
+    if (isMediaBusy()) return true;
+    if (modalOpen) return true;
+    if (Date.now() - lastUserActivity < 15000) return true;
+    return false;
+  }
+
+  function buildTargetUpdateUrl(sha, ts) {
+    if (sha && window.location.href.indexOf("127.0.0.1:8081/module/") !== -1) {
+      return "http://127.0.0.1:8081/module/" + encodeURIComponent("gh/AXOMAT1C/avos-tv@" + sha) + "/index.html";
+    }
+    return window.location.href.split("?")[0] + "?v=" + (sha || ts);
+  }
+
+  function refreshSilentUpdateUi(statusOverride) {
+    const pill = document.getElementById("version-pill");
+    const st = document.getElementById("sys-update-status");
+    const autoBtn = document.getElementById("silent-auto-btn");
+    if (autoBtn) autoBtn.textContent = silentAutoUpdate ? t("silent_on") : t("silent_off");
+
+    if (pill) {
+      pill.classList.remove("update-ready", "update-syncing");
+      if (stagedUpdate) {
+        pill.classList.add("update-ready");
+        pill.textContent = "TV v" + APP_VERSION + " · ↑ v" + stagedUpdate.version;
+      } else if (silentCheckInFlight) {
+        pill.classList.add("update-syncing");
+        pill.textContent = "TV v" + APP_VERSION + " · ↻";
+      } else {
+        pill.textContent = "TV v" + APP_VERSION;
+      }
+    }
+
+    if (st) {
+      if (statusOverride) {
+        st.textContent = statusOverride;
+      } else if (stagedUpdate) {
+        st.textContent = t("silent_queued").replace("{ver}", stagedUpdate.version);
+      } else {
+        st.textContent = silentAutoUpdate ? t("silent_active") : t("silent_disabled");
+      }
+    }
+  }
+
+  function applyStagedUpdateNow() {
+    if (!stagedUpdate || isMediaBusy()) return;
+    const target = stagedUpdate;
+    refreshSilentUpdateUi(t("silent_applying").replace("{ver}", target.version));
+    saveVal("avos_resume_tab", activeTab);
+    saveVal("avos_last_sha", target.sha || "");
+    setTimeout(function () {
+      window.location.replace(target.targetUrl);
+    }, 250);
+  }
+
+  function maybeApplyStagedUpdate() {
+    if (!stagedUpdate || !silentAutoUpdate) return;
+    if (isUserBusy()) return;
+    applyStagedUpdateNow();
+  }
+
+  function checkSilentUpdate(isManual) {
+    if (silentCheckInFlight) return;
+
+    // If user manually clicks update while a newer version is already pre-staged:
+    if (isManual && stagedUpdate) {
+      if (!isMediaBusy()) {
+        applyStagedUpdateNow();
+      } else {
+        refreshSilentUpdateUi(t("silent_queued").replace("{ver}", stagedUpdate.version));
+      }
+      return;
+    }
+
+    silentCheckInFlight = true;
+    refreshSilentUpdateUi(t("silent_checking"));
     const ts = Date.now();
-    ["package.json", "index.html"].forEach(function (f) {
-      fetch("https://purge.jsdelivr.net/gh/AXOMAT1C/avos-tv/" + f, { cache: "no-store" }).catch(function () {});
-      fetch("https://purge.jsdelivr.net/gh/AXOMAT1C/avos-tv@main/" + f, { cache: "no-store" }).catch(function () {});
-    });
+
     Promise.all([
       fetch("https://api.github.com/repos/AXOMAT1C/avos-tv/commits/main?t=" + ts, { cache: "no-store" }).then(function (r) { return r.json(); }),
-      fetch("https://raw.githubusercontent.com/AXOMAT1C/avos-tv/main/package.json?t=" + ts, { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+      fetch("https://raw.githubusercontent.com/AXOMAT1C/avos-tv/main/package.json?t=" + ts, { cache: "no-store" }).then(function (r) { return r.json(); })
     ])
       .then(function (res) {
-        const commit = res[0];
+        const commit = res[0] || {};
         const pkg = res[1] || {};
-        const sha = commit && commit.sha ? commit.sha.slice(0, 7) : "";
-        const ver = (pkg.version ? "v" + pkg.version : "latest") + (sha ? " (" + sha + ")" : "");
-        document.getElementById("modal-body").textContent = t("upd_reloading").replace("{ver}", ver);
-        setTimeout(function () {
-          if (sha && window.location.href.indexOf("127.0.0.1:8081/module/") !== -1) {
-            window.location.replace("http://127.0.0.1:8081/module/" + encodeURIComponent("gh/AXOMAT1C/avos-tv@" + sha) + "/index.html");
-          } else {
-            window.location.replace(window.location.href.split("?")[0] + "?v=" + (sha || ts));
-          }
-        }, 700);
+        const sha = commit.sha ? commit.sha.slice(0, 7) : "";
+        const remoteVer = pkg.version || APP_VERSION;
+        const isNewerVer = compareSemver(remoteVer, APP_VERSION) > 0;
+        const alreadyOnSha = sha && window.location.href.indexOf(sha) !== -1;
+        const shouldStage = isNewerVer || (isManual && sha && !alreadyOnSha && getSaved("avos_last_sha", "") !== sha);
+
+        if (!shouldStage) {
+          silentCheckInFlight = false;
+          if (sha) saveVal("avos_last_sha", sha);
+          refreshSilentUpdateUi(t("silent_uptodate").replace("{ver}", APP_VERSION) + (sha ? " · " + sha : ""));
+          return;
+        }
+
+        // Silently purge CDN and pre-download the exact new bundle into browser/TizenBrew cache
+        refreshSilentUpdateUi(t("silent_preloading").replace("{ver}", remoteVer));
+        ["package.json", "index.html"].forEach(function (f) {
+          fetch("https://purge.jsdelivr.net/gh/AXOMAT1C/avos-tv/" + f, { cache: "no-store" }).catch(function () {});
+          fetch("https://purge.jsdelivr.net/gh/AXOMAT1C/avos-tv@main/" + f, { cache: "no-store" }).catch(function () {});
+        });
+
+        const targetUrl = buildTargetUpdateUrl(sha, ts);
+        return fetch(targetUrl, { cache: "reload" })
+          .then(function (r) { return r.text(); })
+          .catch(function () { return ""; })
+          .then(function () {
+            silentCheckInFlight = false;
+            stagedUpdate = { version: remoteVer, sha: sha, targetUrl: targetUrl, preloadedAt: Date.now() };
+            refreshSilentUpdateUi(t("silent_queued").replace("{ver}", remoteVer));
+            // Only apply immediately if user explicitly clicked AND no stream/radio is running
+            if (isManual && !isMediaBusy()) {
+              applyStagedUpdateNow();
+            }
+          });
       })
       .catch(function () {
-        document.getElementById("modal-body").textContent = t("upd_failed");
-        setTimeout(function () { window.location.reload(true); }, 900);
+        silentCheckInFlight = false;
+        refreshSilentUpdateUi(t("silent_offline"));
       });
+  }
+
+  function toggleSilentAutoUpdate() {
+    silentAutoUpdate = !silentAutoUpdate;
+    saveVal("avos_tv_silent_auto", silentAutoUpdate ? "1" : "0");
+    refreshSilentUpdateUi();
+    if (silentAutoUpdate && !stagedUpdate) {
+      checkSilentUpdate(false);
+    }
   }
 
   function populateSystemInfo() {
@@ -1862,7 +2007,8 @@ html, body {
     else if (action === "set-city" && el.dataset.city) { currentCity = el.dataset.city; saveVal("avos_tv_city", currentCity); loadWeather(); }
     else if (action === "refresh-pcnews") loadHostAndMedia();
     else if (action === "stop-dlna") fetch(HOST_BASE + "/api/dlna/stop", { method: "POST", body: "{}" }).catch(function () {});
-    else if (action === "check-update") runAppUpdate();
+    else if (action === "check-update") checkSilentUpdate(true);
+    else if (action === "toggle-silent-update") toggleSilentAutoUpdate();
     else if (action === "close-modal") closeModal();
   }
 
@@ -1892,6 +2038,7 @@ html, body {
   }
 
   document.addEventListener("keydown", function (e) {
+    lastUserActivity = Date.now();
     const code = e.keyCode || e.which;
     if (ambientOpen) { e.preventDefault(); closeAmbient(); return; }
     if (playerOpen) {
@@ -1933,6 +2080,7 @@ html, body {
   });
 
   document.addEventListener("click", function (e) {
+    lastUserActivity = Date.now();
     if (ambientOpen) { closeAmbient(); return; }
     const target = e.target.closest(".focusable");
     if (target) { setFocus(target); triggerElement(target); }
@@ -1943,7 +2091,9 @@ html, body {
   applyLanguage(currentLang);
   setInterval(updateClock, 15000);
   populateSystemInfo();
-  switchTab("overview", true);
+  const resumeTab = getSaved("avos_resume_tab", "");
+  if (resumeTab) saveVal("avos_resume_tab", "");
+  switchTab(resumeTab && document.getElementById("tab-" + resumeTab) ? resumeTab : "overview", true);
   try {
     const cachedNews = JSON.parse(localStorage.getItem("avos_cache_news") || "null");
     if (Array.isArray(cachedNews) && cachedNews.length) renderNews(cachedNews);
@@ -1952,6 +2102,10 @@ html, body {
   loadHostAndMedia();
   setInterval(loadWeather, 15 * 60 * 1000);
   setInterval(loadHostAndMedia, 30 * 1000);
+  // Silent Update Engine: background pre-staging every 5 min, zero-disruption idle swap check every 5s
+  setTimeout(function () { if (silentAutoUpdate) checkSilentUpdate(false); }, 20000);
+  setInterval(function () { if (silentAutoUpdate) checkSilentUpdate(false); }, 5 * 60 * 1000);
+  setInterval(maybeApplyStagedUpdate, 5000);
 })();
 
 </script>
