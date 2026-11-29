@@ -16,7 +16,7 @@
 :root {
   --avos-bg: #050506;
   --avos-panel: #101012;
-  --avos-panel-hover: #17181C;
+  --avos-panel-hover: #17191F;
   --avos-border: #45464B;
   --avos-border-soft: #26272C;
   --avos-text: #F5F7FA;
@@ -27,16 +27,8 @@
   --status-warn: #FACC15;
   --status-err: #FB7185;
   --status-info: #38BDF8;
-  --font-ui: "AVOS Sans", "Inter", "Segoe UI", Arial, sans-serif;
-  --font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
-}
-
-/* Native 4K UHD (3840x2160) razor-sharp 2x UI scaling */
-@media (min-width: 2560px) {
-  .avos-shell {
-    zoom: 2;
-    height: 50vh;
-  }
+  --font-ui: "AVOS Sans", "Segoe UI", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "Consolas", monospace;
 }
 
 body.theme-ice {
@@ -52,7 +44,7 @@ body.theme-mono {
 body.night-mode::after {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   background: rgba(0, 0, 0, 0.42);
   pointer-events: none;
   z-index: 90;
@@ -65,38 +57,44 @@ html, body {
   padding: 0;
   width: 100%;
   height: 100%;
+  background: #050506;
   background: var(--avos-bg);
+  color: #F5F7FA;
   color: var(--avos-text);
   font-family: var(--font-ui);
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
+/* TV Safe Area Container — exact fit for 1920x1080 & 4K scaled graphics plane */
 .avos-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
   height: 100vh;
-  padding: 30px 52px 24px;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 28px 48px 22px 48px;
 }
 
-/* Header */
+/* Header (no flex gap for Chromium 69 / Tizen 5.5 compatibility!) */
 .avos-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding-bottom: 18px;
+  height: 68px;
+  padding-bottom: 14px;
+  flex-shrink: 0;
 }
 
 .brand-block {
   display: flex;
   align-items: center;
-  gap: 14px;
+  flex-shrink: 0;
 }
 
 .avos-logo {
-  height: 46px;
+  height: 38px;
   width: auto;
   display: block;
 }
@@ -104,39 +102,44 @@ html, body {
 .badge-pill {
   font-family: var(--font-mono);
   font-size: 13px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--avos-muted);
   border: 1px solid var(--avos-border);
   border-radius: 999px;
-  padding: 5px 12px;
+  padding: 4px 12px;
+  margin-left: 14px;
   background: var(--avos-panel);
+  white-space: nowrap;
 }
 
 /* Navigation */
 .avos-nav {
   display: flex;
   align-items: center;
-  gap: 8px;
   background: var(--avos-panel);
   border: 1px solid var(--avos-border-soft);
   border-radius: 999px;
-  padding: 5px;
+  padding: 5px 6px;
+  margin: 0 18px;
 }
 
 .nav-tab {
+  -webkit-appearance: none;
   appearance: none;
   background: transparent;
   border: 2px solid transparent;
   color: var(--avos-muted);
   font-family: var(--font-ui);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 600;
-  padding: 10px 20px;
+  padding: 9px 18px;
+  margin-left: 6px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
   white-space: nowrap;
 }
+
+.nav-tab:first-child { margin-left: 0; }
 
 .nav-tab.active {
   color: var(--avos-text);
@@ -155,27 +158,28 @@ html, body {
 .lang-btn {
   font-family: var(--font-mono);
   font-size: 15px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--avos-accent);
   border-color: var(--avos-border-soft);
-  padding: 10px 14px;
+  padding: 9px 14px;
 }
 
 /* Clock */
 .clock-block {
   text-align: right;
-  min-width: 175px;
+  min-width: 170px;
+  flex-shrink: 0;
 }
 
 .clock-time {
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1.05;
 }
 
 .clock-date {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--avos-muted);
   margin-top: 3px;
 }
@@ -184,8 +188,9 @@ html, body {
   height: 2px;
   width: 100%;
   background: var(--avos-grad);
-  opacity: 0.78;
-  margin-bottom: 22px;
+  opacity: 0.8;
+  margin-bottom: 20px;
+  flex-shrink: 0;
 }
 
 /* Main */
@@ -204,10 +209,11 @@ html, body {
   display: block;
 }
 
-/* KPI Strip */
+/* KPI Strip (CSS Grid with grid-gap for Tizen 5.5) */
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  grid-gap: 18px;
   gap: 18px;
   margin-bottom: 22px;
 }
@@ -216,7 +222,8 @@ html, body {
   background: var(--avos-panel);
   border: 1px solid var(--avos-border-soft);
   border-radius: 16px;
-  padding: 18px 22px;
+  padding: 16px 20px;
+  overflow: hidden;
 }
 
 .kpi-label {
@@ -228,7 +235,7 @@ html, body {
 }
 
 .kpi-value {
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 700;
   color: var(--avos-text);
   margin-bottom: 6px;
@@ -242,7 +249,6 @@ html, body {
   color: var(--avos-muted);
   display: flex;
   align-items: center;
-  gap: 8px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -255,27 +261,34 @@ html, body {
   margin: 0 0 14px 0;
 }
 
-/* Tile Grid */
+/* Tile Grid (3 columns x 2 rows, guaranteed fit in 1080p!) */
 .tile-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-gap: 18px;
+  gap: 18px;
 }
 
 .tile {
+  -webkit-appearance: none;
   appearance: none;
   text-align: left;
   background: var(--avos-panel);
   border: 2px solid var(--avos-border-soft);
   border-radius: 16px;
-  padding: 22px 24px;
+  padding: 20px 22px;
   color: var(--avos-text);
   cursor: pointer;
-  min-height: 178px;
+  height: 196px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+  overflow: hidden;
+}
+
+#tab-overview .tile {
+  height: 174px;
+  padding: 18px 22px;
 }
 
 .tile.focused,
@@ -284,7 +297,6 @@ html, body {
   outline: none;
   background: var(--avos-panel-hover);
   border-color: var(--avos-accent);
-  transform: translateY(-2px);
 }
 
 .tile.playing {
@@ -296,8 +308,8 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 10px;
+  width: 100%;
+  margin-bottom: 8px;
 }
 
 .tile-tag {
@@ -310,14 +322,18 @@ html, body {
 .tile-title {
   font-size: 22px;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
   color: var(--avos-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .tile-desc {
-  font-size: 16px;
-  line-height: 1.42;
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--avos-muted);
+  overflow: hidden;
 }
 
 /* Status Dots & Chips */
@@ -326,6 +342,7 @@ html, body {
   width: 9px;
   height: 9px;
   border-radius: 999px;
+  margin-right: 8px;
   flex-shrink: 0;
 }
 .dot.ok { background: var(--status-ok); }
@@ -336,7 +353,6 @@ html, body {
 .status-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   font-size: 13px;
   font-weight: 600;
   padding: 4px 11px;
@@ -344,13 +360,15 @@ html, body {
   border: 1px solid var(--avos-border-soft);
   background: #141519;
   color: var(--avos-text);
+  white-space: nowrap;
 }
 
 /* Detail Panels */
 .detail-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  grid-gap: 20px;
+  gap: 20px;
   height: calc(100% - 42px);
 }
 
@@ -358,49 +376,39 @@ html, body {
   background: var(--avos-panel);
   border: 1px solid var(--avos-border-soft);
   border-radius: 16px;
-  padding: 24px 26px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   min-height: 0;
+  overflow: hidden;
 }
 
 .detail-card h3 {
-  margin: 0 0 14px 0;
-  font-size: 20px;
-  font-weight: 600;
-}
-
-.detail-text {
-  font-size: 16px;
-  color: var(--avos-muted);
   margin: 0 0 12px 0;
-  line-height: 1.45;
+  font-size: 19px;
+  font-weight: 600;
 }
 
 .kv-list {
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  padding: 0;
 }
 
 .kv-list > div {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
-  padding-bottom: 9px;
+  padding: 7px 0;
   border-bottom: 1px solid #1E1F24;
 }
 
-.kv-list dt { font-size: 16px; color: var(--avos-muted); }
-.kv-list dd { margin: 0; font-size: 16px; color: var(--avos-text); text-align: right; display: inline-flex; align-items: center; gap: 8px; }
+.kv-list dt { font-size: 15px; color: var(--avos-muted); margin-right: 12px; }
+.kv-list dd { margin: 0; font-size: 15px; color: var(--avos-text); text-align: right; }
 
 .news-list,
 .video-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
   overflow: hidden;
   flex: 1;
 }
@@ -409,37 +417,39 @@ html, body {
   background: #0A0B0D;
   border: 1px solid #1E2026;
   border-radius: 10px;
-  padding: 11px 14px;
+  padding: 10px 14px;
+  margin-bottom: 9px;
 }
 
 .news-meta {
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--avos-accent);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .news-title {
-  font-size: 16px;
-  line-height: 1.35;
+  font-size: 15px;
+  line-height: 1.32;
   color: var(--avos-text);
 }
 
 .video-item {
+  -webkit-appearance: none;
   appearance: none;
   width: 100%;
   text-align: left;
   background: #0A0B0D;
   border: 2px solid #23252C;
   border-radius: 12px;
-  padding: 12px 16px;
+  padding: 11px 15px;
+  margin-bottom: 9px;
   color: var(--avos-text);
-  font-size: 16px;
+  font-size: 15px;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
 }
 
 .video-item.focused,
@@ -452,21 +462,22 @@ html, body {
 .action-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 12px;
+  margin-top: 10px;
 }
 
 .btn-primary,
 .btn-secondary {
+  -webkit-appearance: none;
   appearance: none;
   font-family: var(--font-ui);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  padding: 11px 18px;
+  padding: 10px 16px;
+  margin-right: 10px;
+  margin-bottom: 8px;
   border-radius: 12px;
   cursor: pointer;
   border: 2px solid var(--avos-border);
-  transition: border-color 140ms ease, background 140ms ease;
 }
 
 .btn-primary { background: #1A2330; color: var(--avos-text); }
@@ -488,22 +499,23 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 14px;
+  padding-top: 12px;
+  margin-top: 8px;
   border-top: 1px solid var(--avos-border-soft);
   font-size: 14px;
   color: var(--avos-muted);
+  flex-shrink: 0;
 }
 
 .avos-footer span {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
 }
 
 /* Modal */
 .modal-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   background: rgba(5, 5, 6, 0.88);
   display: flex;
   align-items: center;
@@ -517,23 +529,23 @@ html, body {
   background: var(--avos-panel);
   border: 2px solid var(--avos-accent);
   border-radius: 16px;
-  padding: 30px 34px;
-  max-width: 780px;
+  padding: 28px 32px;
+  max-width: 760px;
   width: 90%;
 }
 
 .modal-box h3 { margin: 0 0 12px 0; font-size: 24px; }
-.modal-box p { font-size: 18px; line-height: 1.5; color: var(--avos-muted); margin: 0 0 22px 0; }
+.modal-box p { font-size: 17px; line-height: 1.5; color: var(--avos-muted); margin: 0 0 20px 0; }
 
 .search-input {
   width: 100%;
-  padding: 14px 18px;
+  padding: 13px 16px;
   border-radius: 12px;
   border: 2px solid var(--avos-border);
   background: #08080A;
   color: var(--avos-text);
-  font-size: 20px;
-  margin-bottom: 18px;
+  font-size: 19px;
+  margin-bottom: 16px;
 }
 
 .search-input:focus {
@@ -544,7 +556,7 @@ html, body {
 /* Fullscreen Live-TV / Video Player Overlay */
 .player-overlay {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   background: #000000;
   z-index: 80;
   display: flex;
@@ -568,8 +580,7 @@ html, body {
   z-index: 85;
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(16, 16, 18, 0.85);
+  background: rgba(16, 16, 18, 0.88);
   border: 1px solid var(--avos-border);
   border-radius: 999px;
   padding: 8px 18px;
@@ -577,52 +588,29 @@ html, body {
   color: var(--avos-text);
 }
 
-/* AVOS Ambient Screensaver */
+/* AVOS Ambient Mode (manual only) */
 .ambient-overlay {
   position: fixed;
-  inset: 0;
+  top: 0; right: 0; bottom: 0; left: 0;
   background: #030304;
   z-index: 82;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
 }
 
 .ambient-overlay[hidden] { display: none; }
 
 .ambient-time {
-  font-size: 156px;
+  font-size: 148px;
   font-weight: 700;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 
-.ambient-date {
-  font-size: 30px;
-  color: var(--avos-muted);
-}
-
-.ambient-weather {
-  font-size: 26px;
-  color: var(--avos-text);
-  margin-top: 8px;
-}
-
-.ambient-rule {
-  width: 340px;
-  height: 3px;
-  background: var(--avos-grad);
-  border-radius: 999px;
-  margin-top: 12px;
-}
-
-.ambient-hint {
-  position: absolute;
-  bottom: 36px;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  color: var(--avos-muted);
-}
+.ambient-date { font-size: 28px; color: var(--avos-muted); margin-top: 16px; }
+.ambient-weather { font-size: 24px; color: var(--avos-text); margin-top: 12px; }
+.ambient-rule { width: 320px; height: 3px; background: var(--avos-grad); border-radius: 999px; margin-top: 22px; }
+.ambient-hint { position: absolute; bottom: 34px; font-family: var(--font-mono); font-size: 15px; color: var(--avos-muted); }
